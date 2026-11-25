@@ -35,6 +35,42 @@ guia_estructura_y_seguimiento_etherware.md
 
 # Database local files and backups
 *.sqlite
+*.sqlite3
 *.db
 *.dump
 *.backup
+*.sql.gz
+
+# Java / Maven / Gradle build output
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.war
+*.ear
+*.hprof
+*.iml
+target/
+.gradle/
+.mvn/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+*.egg-info/
+.eggs/
+.coverage
+htmlcov/
+
+# Delivery packages and temporary files
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.swp
+*.swo
+*.orig
+*.rej
+entregables/GA7/**/dist/
