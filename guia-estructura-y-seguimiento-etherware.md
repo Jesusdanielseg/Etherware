@@ -55,7 +55,7 @@ database/
 * **`seeds/`**: datos iniciales o ficticios para pruebas. Ejemplo:
   categorías y roles predeterminados.
 
-**No guardar aquí:** diagramas (van en `docs/06-database/diagrams/`),
+**No guardar aquí:** diagramas (van en `docs/05-database/diagrams/`),
 credenciales, datos reales de clientes ni copias de seguridad con
 información privada.
 
@@ -73,22 +73,22 @@ docs/
 ├── 02-requirements/
 │   └── user-stories/
 ├── 03-processes/
-├── 04-scrum/
-├── 05-architecture/
+├── 04-architecture/
+│   ├── diagrams/
+│   └── use-cases/
+├── 05-database/
 │   └── diagrams/
-├── 06-database/
-│   └── diagrams/
-├── 07-ui-ux/
+├── 06-ui-ux/
 │   └── wireframes/
-├── 08-api/
-├── 09-testing/
+├── 07-api/
+├── 08-testing/
 │   ├── test-plans/
 │   ├── test-cases/
 │   └── test-reports/
-├── 10-deployment/
-├── 11-maintenance/
-├── 12-user-guides/
-└── 13-decisions/
+├── 09-deployment/
+├── 10-maintenance/
+├── 11-user-guides/
+└── 12-decisions/
 ```
 
 ---
@@ -107,39 +107,37 @@ docs/
   `03-processes/`                     Procesos de Fresitas y flujos que
                                       apoyará el sistema.
 
-  `04-scrum/`                       Lo que vaya por fuera
+  `04-architecture/`                  Arquitectura, UML, casos de uso,
+                                      componentes y despliegue.
 
-  `05-architecture/`                  Arquitectura, UML, componentes y
-                                      despliegue.
-
-  `06-database/`                      Modelos conceptuales, lógicos,
+  `05-database/`                      Modelos conceptuales, lógicos,
                                       relacionales y diagramas.
 
-  `07-ui-ux/`                         Prototipos, wireframes, navegación,
+  `06-ui-ux/`                         Prototipos, wireframes, navegación,
                                       usabilidad y accesibilidad.
 
-  `08-api/`                           Contratos, rutas y especificaciones
+  `07-api/`                           Contratos, rutas y especificaciones
                                       de API.
 
-  `09-testing/`                       Planes, casos e informes de
+  `08-testing/`                       Planes, casos e informes de
                                       pruebas.
 
-  `10-deployment/`                    Instalación, configuración y
+  `09-deployment/`                    Instalación, configuración y
                                       despliegue.
 
-  `11-maintenance/`                   Mantenimiento, soporte, respaldo y
+  `10-maintenance/`                   Mantenimiento, soporte, respaldo y
                                       recuperación.
 
-  `12-user-guides/`                   Manuales y capacitación para
+  `11-user-guides/`                   Manuales y capacitación para
                                       usuarios.
 
-`13-decisions/`                     Decisiones técnicas y de producto,
-                                      con sus motivos.-
+  `12-decisions/`                     Decisiones técnicas y de producto,
+                                      con sus motivos.
 
 Usa `.md` para documentos; `.drawio`, `.puml` o `.mmd` para diagramas
 editables; `.png` o `.svg` para exportaciones útiles.
 
-**SENA relacionado:** formulación, procesos, requisitos, Scrum, UML,
+**SENA relacionado:** formulación, procesos, requisitos, UML,
 arquitectura, UI/UX, API, pruebas, despliegue, mantenimiento y manuales.
 
 ## 3. `scripts/` --- Automatizaciones auxiliares
@@ -219,11 +217,11 @@ Ejemplos: comprobar que no se registre inventario negativo; verificar
 que crear un pedido actualice el inventario; probar el flujo completo de
 un pedido.
 
-Los planes, casos documentados e informes van en `docs/09-testing/`. El
+Los planes, casos documentados e informes van en `docs/08-testing/`. El
 código automatizado va aquí.
 
 **SENA relacionado:** GA9-220501096-AA1, AA2 y AA3. Documentos de
-pruebas en `docs/09-testing/`; pruebas automatizadas en esta carpeta.
+pruebas en `docs/08-testing/`; pruebas automatizadas en esta carpeta.
 
 ---
 
@@ -266,7 +264,6 @@ actualizado el tablero.
 * [X] Definir requisitos funcionales.
 * [X] Definir requisitos no funcionales.
 * [X] Crear historias de usuario y criterios de aceptación.
-* [X] Documentar Scrum y sus artefactos.
 * [X] Elaborar diagramas de arquitectura y UML necesarios.
 * [X] Documentar el diseño de la base de datos.
 * [X] Guardar prototipos y decisiones de UI/UX.
@@ -306,7 +303,7 @@ actualizado el tablero.
 * [ ] Crear pruebas de integración.
 * [ ] Crear pruebas E2E si corresponden.
 * [ ] Ejecutar pruebas y corregir errores.
-* [ ] Registrar resultados relevantes en `docs/09-testing/`.
+* [ ] Registrar resultados relevantes en `docs/08-testing/`.
 
 ## G. Revisión antes de publicar
 
