@@ -1,26 +1,32 @@
-# Glosario de Etherware
+# Glosario
 
-| Término                   | Definición en el contexto del proyecto                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| API                       | Interfaz que permite que diferentes componentes o sistemas se comuniquen mediante operaciones definidas.           |
-| Backend                   | Parte de la aplicación que procesa reglas de negocio, solicitudes y acceso a datos.                                |
-| Base de datos             | Conjunto organizado de datos que Etherware almacena y consulta.                                                    |
-| Cliente                   | Persona o entidad que solicita o adquiere productos de Fresitas.                                                   |
-| Cliente potencial / Lead  | Contacto u oportunidad comercial que puede convertirse en cliente.                                                 |
-| Criterio de aceptación    | Condición verificable que debe cumplir una historia de usuario para considerarse aceptada.                         |
-| Entrega                   | Proceso mediante el cual un pedido se lleva hasta el destinatario.                                                 |
-| Frontend                  | Parte de la aplicación con la que interactúa directamente el usuario.                                              |
-| Historia de usuario       | Descripción breve de una necesidad desde la perspectiva de quien utilizará el sistema.                             |
-| Inventario                | Registro de productos y de sus existencias y movimientos.                                                          |
-| Migración                 | Cambio controlado y versionado en la estructura o los datos de una base de datos.                                  |
-| Módulo                    | Parte del sistema que agrupa funcionalidades relacionadas.                                                         |
-| Product Backlog           | Lista ordenada de necesidades y trabajos que podrían formar parte del producto.                                    |
-| Repartidor / Domiciliario | Persona responsable de realizar una entrega.                                                                       |
-| Requisito funcional       | Comportamiento o función que el sistema debe ofrecer.                                                              |
-| Requisito no funcional    | Condición de calidad o restricción del sistema, como seguridad, rendimiento o usabilidad.                          |
-| Scrum                     | Marco de trabajo ágil que organiza el desarrollo en ciclos llamados Sprints y define responsabilidades y eventos.  |
-| Sprint                    | Periodo de duración fija en el que el equipo crea un incremento de producto.                                       |
-| Stakeholder               | Persona o grupo que puede afectar al proyecto, verse afectado por él o tener interés en sus resultados.            |
-| Stock                     | Cantidad disponible de un producto en inventario.                                                                  |
-| Trazabilidad              | Capacidad de relacionar un requisito con su diseño, implementación y pruebas.                                      |
-| Usuario                   | Persona que utiliza Etherware según los permisos que tenga asignados.                                              |
+| Término | Definición |
+|---|---|
+| **Alerta de stock** | Aviso que se genera cuando la existencia de un producto o insumo alcanza o baja de su mínimo configurado. |
+| **Base de datos** | Conjunto organizado de datos que persiste la información del sistema. |
+| **Carrito** | Lista temporal de productos que el cliente selecciona antes de enviar un pedido. |
+| **Caso de uso** | Descripción de una interacción entre un actor y el sistema para lograr un objetivo. |
+| **Cliente** | Persona que consulta el catálogo y realiza pedidos; no requiere autenticación en el portal público. |
+| **Criterio de aceptación** | Condición verificable que debe cumplirse para considerar terminada una historia de usuario. |
+| **DAO** | Objeto de acceso a datos que concentra las consultas y operaciones sobre la base de datos. |
+| **Dashboard** | Panel con indicadores y resúmenes de la operación. |
+| **Entrega** | Proceso de llevar un pedido al cliente, con asignación de repartidor, ruta y estado. |
+| **Historia de usuario** | Descripción breve de una necesidad desde la perspectiva de un usuario. |
+| **Insumo** | Material o materia prima utilizada en la elaboración o empaque de los productos; no es un artículo vendible. |
+| **Inventario** | Registro de las existencias y movimientos de productos e insumos. |
+| **JDBC** | API de Java para conectarse y ejecutar operaciones sobre bases de datos relacionales. |
+| **JSP** | Tecnología de Java para generar páginas web en el servidor. |
+| **Lead** | Cliente potencial que aún no ha realizado una compra. |
+| **Módulo** | Agrupación funcional del sistema con responsabilidades propias. |
+| **Pago manual** | Validación del comprobante de pago realizada por el vendedor, sin pasarela automática. |
+| **Pedido** | Orden de compra registrada por un cliente o vendedor, con productos, total y estados. |
+| **Producto** | Artículo vendible que forma parte del catálogo. |
+| **RBAC** | Control de acceso basado en roles. |
+| **Repartidor** | Usuario interno encargado de entregar pedidos y registrar novedades. |
+| **Requisito funcional (RF)** | Función o comportamiento que el sistema debe ofrecer. |
+| **Requisito no funcional (RNF)** | Restricción de calidad, rendimiento, seguridad o tecnología. |
+| **Servlet** | Componente Java que atiende solicitudes HTTP en el servidor. |
+| **Stakeholder** | Persona o grupo con interés en el proyecto. |
+| **Stock** | Cantidad disponible de un producto o insumo en un momento dado. |
+| **Trazabilidad** | Relación verificable entre requisitos, historias, casos de uso, diseño y pruebas. |
+| **Usuario** | Persona que accede al sistema; en el portal privado tiene un rol asignado. |

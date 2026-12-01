@@ -1,64 +1,63 @@
-# Etherware™
+# Etherware — Descripción general
 
-## Descripción general del proyecto
+## 1. Descripción
 
-### 1. Presentación
+Etherware™ es una plataforma híbrida para **Fresitas** que combina un catálogo web público con un sistema interno de gestión comercial, inventario, entregas y clientes potenciales. Su propósito es centralizar la operación que actualmente se reparte entre redes sociales, conversaciones de WhatsApp y registros manuales.
 
-Etherware™ es una plataforma de software híbrida propuesta para la empresa Fresitas. Su propósito es integrar un **catálogo web público** para la captación de pedidos de clientes con un **Sistema de Gestión Interno (ERP ligero)** enfocado en la administración, ventas y analítica de datos.
+El sistema se organiza en tres módulos principales y tres componentes transversales:
 
-La solución busca centralizar la información operativa, facilitar el cierre de ventas a través de WhatsApp y proporcionar herramientas de *Business Intelligence* (BI) para la toma de decisiones, garantizando que la empresa disponga de un control total sobre su inventario, logística y rendimiento comercial.
+| Componente | Propósito |
+|---|---|
+| **M1 Inventario** | Administrar productos vendibles e insumos, sus movimientos, existencias, alertas y reportes. |
+| **M2 Pedidos y Entregas** | Registrar pedidos, validar pagos, asignar repartidores, planificar rutas y seguir la entrega. |
+| **M3 CRM/Leads** | Registrar prospectos, segmentarlos y apoyar el contacto inicial por WhatsApp. |
+| **Catálogo público** | Mostrar productos, gestionar el carrito y permitir el checkout por WhatsApp. |
+| **Usuarios y roles** | Autenticar al personal interno y controlar el acceso según sus responsabilidades. |
+| **Dashboard** | Presentar indicadores de ventas, inventario y operación. |
 
-### 2. Módulos contemplados
+## 2. Problema que atiende
 
-#### Catálogo Público y Pedidos (Vista Cliente)
+La operación de Fresitas necesita un punto único para consultar productos, recibir pedidos, validar pagos, controlar existencias y coordinar entregas. La dispersión de la información dificulta el seguimiento, produce errores de stock y limita la visibilidad del negocio. Etherware integra esos procesos en una aplicación web responsive.
 
-- Visualización interactiva de productos disponibles.
-- Gestión de carrito de compras para estructuración del pedido.
-- Pasarela de salida: redirección automática a WhatsApp con los datos del pedido para su validación y pago.
+## 3. Roles
 
-#### Gestión Comercial y Entregas (Portal Vendedor)
+### Roles internos
 
-- Panel de recepción de pedidos y validación de comprobantes de pago.
-- Actualización del estado de las órdenes (Pendiente, Validado, Enviado).
-- Registro, organización y seguimiento de clientes potenciales (leads).
-- Planificación de rutas, asignación de repartidores y registro de entregas.
+1. **Administrador General:** supervisa la operación, gestiona usuarios y consulta el dashboard.
+2. **Encargado de Bodega:** registra movimientos, controla el stock y atiende las alertas de inventario.
+3. **Coordinador Logístico:** asigna pedidos, repartidores y rutas, y supervisa las entregas.
+4. **Vendedor:** registra pedidos, valida pagos y gestiona leads.
+5. **Repartidor:** consulta sus entregas, actualiza estados y registra novedades.
 
-#### Gestión de Inventarios y Operaciones (Portal Administrador)
+### Actor externo
 
-- Registro de ingresos, salidas y devoluciones de productos.
-- Control de existencias y generación de alertas por stock bajo.
-- Generación y exportación de reportes de inventario formales en formato PDF.
+- **Cliente:** consulta el catálogo, arma un carrito y realiza un pedido por WhatsApp. No requiere registro ni autenticación en el portal público.
 
-#### Analítica y Estadísticas (Dashboard Administrador)
+## 4. Flujo general
 
-- Panel de control interactivo (Dashboard) al inicio de sesión.
-- Visualización gráfica de métricas clave (ventas mensuales, productos más vendidos, tasa de conversión).
+1. El cliente consulta el catálogo, agrega productos al carrito y envía el pedido por WhatsApp.
+2. El sistema registra una pre-orden en estado **Pendiente de pago**.
+3. El vendedor revisa el comprobante y valida el pago de forma manual.
+4. Al aprobarse el pago, el pedido pasa a preparación y se descuenta el stock de los productos vendidos.
+5. El Coordinador Logístico asigna un repartidor y una ruta.
+6. El repartidor actualiza el estado de la entrega y registra la confirmación o la novedad.
+7. El dashboard y los reportes consolidan la información de ventas, inventario y entregas.
 
-#### Gestión de Usuarios
+## 5. Beneficios esperados
 
-- Administración de cuentas, roles y permisos con accesos aislados (Cliente, Vendedor, Administrador).
+- Un solo canal para consultar el catálogo y registrar pedidos.
+- Control trazable de pagos, stock, rutas y entregas.
+- Alertas oportunas para evitar desabastecimiento.
+- Información consolidada para la toma de decisiones.
+- Roles definidos para proteger la información y separar responsabilidades.
 
-### 3. Integración esperada
+## 6. Enfoque de trabajo
 
-Los módulos operan bajo un flujo continuo y conectado: la intención de compra generada en el catálogo público es procesada por el vendedor a través de WhatsApp y validada en el sistema interno. Esta transacción descuenta automáticamente el stock en el módulo de inventarios e inyecta los datos financieros en el Dashboard estadístico del administrador, manteniendo la información centralizada y en tiempo real.
+El proyecto se desarrolla de forma incremental: primero se estabiliza la documentación funcional y el modelo de datos; después se implementan los módulos y se validan con pruebas. El control de versiones se lleva en Git/GitHub y cada avance se registra con commits pequeños y descriptivos.
 
-### 4. Beneficios esperados
+## 7. Alcance excluido
 
-- Experiencia de compra ágil y sin fricciones para el cliente mediante WhatsApp.
-- Eliminación de registros manuales redundantes en el proceso de ventas.
-- Control estricto y auditoría de inventarios mediante reportes PDF.
-- Toma de decisiones estratégicas respaldada por la visualización de datos (Dashboards).
-- Seguimiento ordenado del historial de leads y embudo de conversión.
-- Arquitectura escalable que permite integrar nuevos módulos operativos en el futuro.
-
-### 5. Metodología de trabajo
-
-El equipo desarrollará el proyecto utilizando Scrum, garantizando entregas modulares. La arquitectura de software mantendrá una estricta separación visual y lógica entre el entorno público (clientes) y el entorno privado (gestión interna).
-
-### 6. Equipo
-
-- Jesús Daniel Seguanes Arias
-
-### 7. Estado y alcance
-
-Este documento describe la propuesta general del producto bajo su modelo arquitectónico híbrido. La inclusión de una funcionalidad en esta descripción no significa que ya esté implementada ni que su alcance definitivo esté cerrado. Los requisitos técnicos, reglas de negocio y diseños de interfaz (wireframes) se detallan en la documentación específica de cada módulo.
+- Aplicación móvil nativa; la solución será web responsive.
+- Pasarela de pago automática; la validación del pago es manual.
+- Automatización masiva de mensajes o campañas de marketing.
+- Módulos administrativos no relacionados con los procesos descritos.

@@ -1,20 +1,28 @@
-
 # Objetivos del proyecto
 
-## 1. Objetivo general
+## Objetivo general
 
-Diseñar y desarrollar Etherware™, una plataforma de software híbrida para Fresitas que integre un catálogo web de acceso público con un sistema interno de gestión. El objetivo es centralizar la captación de pedidos, agilizar el cierre de ventas vía WhatsApp, controlar el inventario y proveer herramientas analíticas (Dashboards y reportes PDF) para apoyar la toma de decisiones gerenciales.
+Desarrollar una plataforma web responsive para Fresitas que integre catálogo, pedidos, pagos, inventario, entregas, leads y usuarios, con información centralizada y acceso diferenciado por rol.
 
-## 2. Objetivos específicos
+## Objetivos específicos
 
-1. Desarrollar un **Portal Público (Catálogo Web)** que permita a los clientes visualizar productos, estructurar un carrito de compras y redirigir su orden automáticamente a WhatsApp.
-2. Desarrollar un **Portal de Gestión Comercial (Vendedores)** que facilite la recepción de pedidos, la validación de comprobantes de pago, la actualización de estados de entrega y el seguimiento de clientes potenciales (leads).
-3. Diseñar un **Módulo de Inventarios (Administrador)** para registrar movimientos de productos, generar alertas de stock bajo y exportar reportes formales de existencias en formato PDF.
-4. Implementar un **Dashboard Estadístico** que visualice gráficamente métricas clave del negocio (ventas mensuales, productos más vendidos, tasa de conversión) en el panel del administrador.
-5. Establecer un sistema de **gestión de usuarios** con control de acceso basado en roles estrictos (Cliente, Vendedor, Administrador).
-6. Definir una arquitectura de base de datos que conecte de forma segura las interacciones del entorno público con el privado, evitando la duplicación de información.
-7. Verificar el funcionamiento del software mediante pruebas de integración y documentar los resultados para garantizar la coherencia de los datos entre el catálogo y el sistema interno.
+1. **Catálogo público:** permitir que el cliente consulte productos, agregue artículos al carrito y envíe su pedido por WhatsApp.
+2. **Gestión comercial:** registrar pedidos, validar comprobantes de pago y controlar el estado de cada orden.
+3. **Inventario:** administrar productos vendibles e insumos, registrar movimientos, actualizar existencias, generar alertas y exportar reportes en PDF.
+4. **Entregas:** asignar pedidos a repartidores, planificar rutas básicas y hacer seguimiento a los estados de entrega.
+5. **CRM/Leads:** registrar clientes potenciales, segmentarlos por zona o interés y facilitar el contacto inicial por WhatsApp.
+6. **Usuarios y roles:** autenticar al personal interno y aplicar permisos para Administrador General, Encargado de Bodega, Coordinador Logístico, Vendedor y Repartidor.
+7. **Dashboard:** presentar indicadores de ventas, productos más vendidos, stock crítico y estado de entregas.
+8. **Calidad:** documentar requisitos, procesos y decisiones; implementar pruebas de funcionalidad y validaciones; mantener el proyecto versionado.
 
-## 3. Criterio general de cumplimiento
+## Resultados medibles
 
-Los objetivos se considerarán atendidos cuando las funcionalidades de ambos portales (público y privado) estén implementadas, integradas y verificadas mediante pruebas acordes con los requisitos de la arquitectura híbrida aprobada. La redacción de un objetivo no constituye evidencia de que ya se haya cumplido.
+- Catálogo y carrito disponibles en el portal público.
+- Pedido enviado por WhatsApp con datos del cliente y del carrito.
+- Pago validado manualmente por el vendedor.
+- Stock actualizado después de una venta o un movimiento de inventario.
+- Alerta visible cuando un producto o insumo alcanza su stock mínimo.
+- Reporte PDF de inventario generado con fecha y hora.
+- Pedido asignado a un repartidor y con estado de entrega consultable.
+- Lead registrado sin duplicar el teléfono de contacto.
+- Acceso restringido según el rol del usuario.

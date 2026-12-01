@@ -1,22 +1,36 @@
 # Stakeholders
 
-## 1. Propósito
+## 1. Stakeholders internos
 
-Identificar las personas y grupos que participan en los procesos de Fresitas y que interactuarán directa o indirectamente con el sistema híbrido Etherware™, definiendo su nivel de acceso y relación con la plataforma. 
+| Stakeholder | Interés principal | Relación con el sistema |
+|---|---|---|
+| **Gerencia / Administrador General** | Visibilidad del negocio, control de usuarios y resultados | Consulta el dashboard, administra usuarios y supervisa los módulos. |
+| **Encargado de Bodega** | Control de existencias y abastecimiento | Registra movimientos, configura alertas y genera reportes de inventario. |
+| **Coordinador Logístico** | Cumplimiento de entregas y rutas | Asigna pedidos, repartidores y rutas; supervisa estados. |
+| **Vendedor** | Gestión comercial y atención al cliente | Registra pedidos, valida pagos y gestiona leads. |
+| **Repartidor** | Claridad sobre sus entregas | Consulta pedidos asignados, actualiza estados y registra novedades. |
 
-## 2. Stakeholders identificados
+## 2. Stakeholder externo
 
-| Stakeholder                        | Relación con el negocio o sistema híbrido                                                                                              |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Gerencia / Administrador** | Tiene acceso total al Portal Privado. Analiza el Dashboard estadístico, exporta reportes en PDF y gestiona inventarios y usuarios.      |
-| **Vendedores**               | Operan el Portal Privado. Reciben los pedidos generados en la web, validan pagos por WhatsApp, gestionan leads y actualizan estados.     |
-| **Clientes (Finales)**       | Operan el Portal Público. Navegan el catálogo interactivo, arman su carrito de compras y envían el pedido estructurado vía WhatsApp. |
-| Personal de inventario / almacén  | Participa en el registro físico de productos. El sistema les notifica (o consultan) las alertas de bajo stock y salidas validadas.      |
-| Despachadores / Domiciliarios      | Ejecutan las entregas. Su gestión depende de los estados de pedido actualizados por los vendedores en el sistema.                       |
-| Productores / Fábrica             | Proveen los productos. Sus entregas alimentan el módulo de ingresos de inventario del administrador.                                    |
-| Contabilidad                       | Se apoya en los reportes exportables (PDF) y las estadísticas del Dashboard para el control financiero de las ventas cerradas.          |
-| Proveedores                        | Abastecen materias primas. Su gestión se apoya indirectamente en las alertas de bajo stock generadas por el administrador.              |
+| Stakeholder | Interés principal | Relación con el sistema |
+|---|---|---|
+| **Cliente** | Consultar productos y realizar pedidos de forma sencilla | Navega el catálogo público, arma un carrito y envía el pedido por WhatsApp sin registro obligatorio. |
 
-## 3. Equipo de desarrollo
+## 3. Otros actores del negocio
 
-- Jesús Daniel Seguanes Arias
+| Actor | Interés | Participación |
+|---|---|---|
+| **Productores / fábrica** | Abastecer productos e insumos | Suministran la información de costos y disponibilidad que alimenta el inventario. |
+| **Contabilidad** | Control de ventas, costos y reportes | Utiliza los reportes consolidados del sistema. |
+| **Proveedores** | Atender pedidos de reposición | Se relacionan con las entradas de insumos y productos. |
+
+## 4. Equipo del proyecto
+
+- **Jesús Daniel Seguanes Arias:** responsable de análisis, documentación, diseño, implementación, pruebas y control de versiones.
+
+## 5. Necesidades de comunicación
+
+- Revisión periódica de requisitos y procesos con la gerencia.
+- Validación del flujo de pagos y entregas con vendedores y logística.
+- Confirmación de los campos y formatos de los reportes con contabilidad.
+- Retroalimentación del catálogo con clientes y vendedores.

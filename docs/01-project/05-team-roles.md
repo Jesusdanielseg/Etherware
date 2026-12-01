@@ -1,41 +1,44 @@
+# Roles y organización del equipo
 
-# Equipo y roles
+## 1. Equipo
 
-## 1. Equipo de desarrollo
+El proyecto es desarrollado por **Jesús Daniel Seguanes Arias**, quien asume las responsabilidades de análisis, documentación, diseño, implementación, pruebas y control de versiones.
 
-| Integrante                   | Participación                                     |
-| ---------------------------- | ------------------------------------------------- |
-| Jesús Daniel Seguanes Arias  | Desarrollador único (Full-Stack) de Etherware™.   |
+## 2. Responsabilidades
 
-## 2. Responsabilidades del equipo
+| Área | Responsabilidades |
+|---|---|
+| **Análisis y documentación** | Levantar requisitos, historias de usuario, procesos, casos de uso y criterios de aceptación. |
+| **Diseño** | Definir arquitectura, modelo de datos, navegación, interfaces y reglas de negocio. |
+| **Implementación** | Construir el frontend, el backend Java, el acceso a datos y los reportes. |
+| **Calidad** | Diseñar y ejecutar pruebas funcionales, de validación y de integración. |
+| **Control de versiones** | Mantener commits descriptivos, ramas de trabajo y documentación del estado del proyecto. |
 
-Al ser un desarrollo individual, las responsabilidades integrales comprenden:
+## 3. Organización del trabajo
 
-- Analizar las necesidades operativas de Fresitas y estructurar el modelo híbrido (Web + WhatsApp).
-- Mantener los requisitos y el Product Backlog actualizados.
-- Diseñar la arquitectura del sistema (Portal Público y Privado), base de datos e interfaces.
-- Desarrollar e integrar las funcionalidades de Frontend y Backend (incluyendo Dashboards y PDFs).
-- Realizar pruebas de integración local y corregir defectos.
-- Mantener la documentación técnica y de usuario alineada con el código real.
-- Gestionar el control de versiones y los cambios de arquitectura mediante Git y GitHub.
-- Garantizar la seguridad, el manejo estricto de roles y evitar la exposición de datos sensibles.
+El trabajo se organiza de forma incremental:
 
-## 3. Organización con Scrum
-
-El proyecto utilizará Scrum adaptado para un entorno de desarrollo individual, cumpliendo con los estándares metodológicos de seguimiento y entregas iterativas.
-
-| Rol Scrum     | Responsable                                      |
-| ------------- | ------------------------------------------------ |
-| Product Owner | Representante de Fresitas / Instructor evaluador |
-| Scrum Master  | Jesús Daniel Seguanes Arias                      |
-| Developer     | Jesús Daniel Seguanes Arias                      |
-
-La validación de necesidades, priorización del Backlog y aprobación de los entregables recae sobre el Product Owner.
+1. Se prioriza un conjunto pequeño de requisitos y se documenta su alcance.
+2. Se diseñan los cambios de datos, interfaz y lógica.
+3. Se implementa una parte funcional completa y se prueba.
+4. Se revisa el resultado contra los criterios de aceptación.
+5. Se registra el avance en Git con un commit atómico y se actualiza la documentación cuando cambia una decisión.
 
 ## 4. Acuerdos de trabajo
 
-- Dividir el trabajo en incrementos modulares pequeños, verificables y funcionales.
-- Mantener el tablero de seguimiento y los artefactos Scrum actualizados en cada sesión de desarrollo.
-- Documentar las decisiones técnicas críticas y los cambios de arquitectura.
-- Revisar y auditar el código localmente antes de realizar *commits* e integraciones a la rama `main`.
-- Criterio de "Terminado" (DoD): Una tarea no se considera completa por el simple hecho de escribir el código; debe pasar las pruebas locales, cumplir el diseño visual aprobado y estar respaldada en el repositorio.
+- Cada cambio debe tener un objetivo claro y un alcance acotado.
+- No se considera terminada una funcionalidad si no incluye validaciones y pruebas.
+- Las decisiones relevantes se registran en `docs/12-decisions/`.
+- Los requisitos, historias y casos de uso deben mantener trazabilidad.
+- No se versionan credenciales, archivos generados ni dependencias locales.
+- Los nombres de variables, clases, métodos y paquetes siguen las convenciones acordadas.
+
+## 5. Definición de terminado
+
+Una tarea se considera terminada cuando:
+
+- Cumple el requisito o la historia de usuario asociada.
+- Incluye validaciones de entrada y mensajes de error comprensibles.
+- Fue probada con datos válidos e inválidos.
+- La documentación relacionada está actualizada.
+- El cambio está registrado en Git con un mensaje descriptivo.
