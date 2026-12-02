@@ -1,82 +1,91 @@
-# Épica 01: Gestión de Inventarios
+# Épica 01 — Gestión de inventario
 
-**Descripción:** Esta épica abarca todas las funcionalidades necesarias para que Fresitas pueda controlar las entradas, salidas, niveles de stock y costos de sus insumos (fresas, crema, empaques, etc.) en tiempo real.
+## Descripción
 
----
+Administrar los productos vendibles y los insumos de Fresitas, registrar sus movimientos y mantener actualizadas las existencias. El inventario debe distinguir entre **producto** (artículo que se vende) e **insumo** (material utilizado para elaborar o empacar), y manejar cantidades enteras.
 
-## US-INV-01: Registro de movimientos (Entradas/Salidas)
+**Módulo:** M1 Inventario
 
-**Relación:** RF-001
-**Prioridad:** Alta
-**Estimación (Puntos de Historia):** *Por definir en Sprint Planning*
-
-**Historia:**
-
-> **Como** Encargado de Bodega
-> **Quiero** registrar las entradas y salidas de cada insumo
-> **Para** mantener un control exacto y justificado de lo que hay en el almacén.
-
-**Criterios de Aceptación:**
-
-1. El sistema debe permitir seleccionar un insumo existente de una lista desplegable o mediante búsqueda.
-2. Se debe especificar el tipo de movimiento (Entrada o Salida).
-3. Se debe ingresar la cantidad numérica (entero o decimal según el tipo de medida).
-4. El sistema debe registrar automáticamente la fecha, hora y el usuario que realiza el movimiento.
-5. (Opcional pero recomendado) Permitir agregar una nota o motivo del movimiento (ej. "Compra a proveedor", "Merma por daño").
+**Requisitos:** RF-001, RF-002, RF-003, RF-004, RF-018, RNF-010
 
 ---
 
-## US-INV-02: Control de stock en tiempo real
+## US-INV-01 — Registrar movimiento de inventario
 
-**Relación:** RF-002
-**Prioridad:** Alta
+**Como** Encargado de Bodega
 
-**Historia:**
+**Quiero** registrar una entrada, salida o devolución de un producto o insumo
 
-> **Como** Administrador General
-> **Quiero** visualizar una tabla con el stock actualizado en tiempo real
-> **Para** saber exactamente con cuánta materia prima cuento para operar.
+**Para** mantener actualizadas las existencias y conocer quién realizó el movimiento.
 
-**Criterios de Aceptación:**
+**Criterios de aceptación:**
 
-1. La vista principal del inventario debe mostrar un listado con: Nombre del insumo, Categoría, Unidad de medida y Stock actual.
-2. El stock actual debe recalcularse automáticamente cada vez que se ejecute la US-INV-01.
-3. La tabla debe permitir búsqueda por nombre de insumo.
+- El usuario selecciona un producto o insumo existente.
+- El tipo de movimiento puede ser Entrada, Salida o Devolución.
+- La cantidad debe ser un número entero mayor que cero.
+- La fecha, la hora y el usuario responsable se registran automáticamente.
+- El sistema actualiza el stock de forma inmediata.
+- El movimiento puede incluir una nota opcional.
+- Si la operación falla, no se modifica el stock.
 
----
-
-## US-INV-03: Alertas de escasez de insumos
-
-**Relación:** RF-003
-**Prioridad:** Media
-
-**Historia:**
-
-> **Como** Encargado de Bodega
-> **Quiero** recibir una alerta visual cuando un insumo esté próximo a agotarse
-> **Para** solicitar una nueva compra antes de detener la producción.
-
-**Criterios de Aceptación:**
-
-1. Cada insumo debe tener un campo configurable llamado "Stock Mínimo".
-2. Si el "Stock actual" es menor o igual al "Stock Mínimo", el sistema debe resaltar el registro (por ejemplo, con texto rojo o un ícono de advertencia).
-3. Se debe incluir un filtro rápido en la tabla que muestre únicamente los "Insumos por agotar".
+**Trazabilidad:** RF-001, RF-002, US-INV-01.
 
 ---
 
-## US-INV-04: Reportes de inventario
+## US-INV-02 — Consultar stock en tiempo real
 
-**Relación:** RF-004, RNF-010
-**Prioridad:** Media
+**Como** Administrador General
 
-**Historia:**
+**Quiero** consultar las existencias actuales de productos e insumos
 
-> **Como** Administrador General
-> **Quiero** exportar un reporte del inventario actual en formato PDF y Excel
-> **Para** realizar auditorías contables y analizar el valor total de los insumos almacenados.
+**Para** conocer la disponibilidad y tomar decisiones de reposición.
 
-**Criterios de Aceptación:**
+**Criterios de aceptación:**
 
-1. La vista de inventario debe contener un botón de "Exportar".
-2. Al hacer clic, debe permitir elegir el formato: PDF o CSV/Excel.
-3. El archivo generado debe incluir la fecha de generación y las columnas: Insumo, Stock Actual y Costo Unitario (si aplica).
+- La tabla muestra nombre, categoría, unidad, stock actual y stock mínimo.
+- Se puede buscar por nombre y filtrar por categoría.
+- El stock se actualiza después de cada movimiento o venta.
+- Los productos y los insumos se identifican con un tipo visible.
+- La consulta no permite modificar datos.
+
+**Trazabilidad:** RF-002, US-INV-02.
+
+---
+
+## US-INV-03 — Revisar alertas de stock bajo
+
+**Como** Encargado de Bodega
+
+**Quiero** visualizar los productos e insumos que están por agotarse
+
+**Para** programar su reposición a tiempo.
+
+**Criterios de aceptación:**
+
+- Cada producto o insumo tiene un stock mínimo configurable.
+- El sistema resalta los registros cuyo stock sea menor o igual al mínimo.
+- Existe un filtro para ver solo los registros en alerta.
+- La alerta se muestra en el panel de inventario y en el dashboard.
+- La alerta no envía correos ni mensajes automáticos.
+
+**Trazabilidad:** RF-003, US-INV-03.
+
+---
+
+## US-INV-04 — Generar reporte de inventario
+
+**Como** Administrador General
+
+**Quiero** exportar un reporte de inventario y costos
+
+**Para** revisar la situación del almacén y compartirla con contabilidad.
+
+**Criterios de aceptación:**
+
+- Se puede filtrar por rango de fechas y categoría.
+- El reporte incluye producto o insumo, categoría, stock actual, stock mínimo y costo unitario.
+- El PDF muestra la fecha y hora de generación.
+- La exportación puede realizarse en PDF y, cuando se requiera, en Excel.
+- El reporte conserva los datos del momento de la consulta.
+
+**Trazabilidad:** RF-004, RF-018, RNF-010, US-INV-04.

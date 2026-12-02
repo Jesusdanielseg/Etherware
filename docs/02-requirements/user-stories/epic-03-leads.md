@@ -1,62 +1,69 @@
+# Épica 03 — CRM y clientes potenciales
 
-# Épica 03: Gestión de Clientes Potenciales (CRM Básico)
+## Descripción
 
-**Descripción:** Esta épica define las funcionalidades para administrar la base de datos de "leads" (clientes interesados) de Fresitas, permitiendo a los vendedores hacer seguimiento, categorizarlos y agilizar el primer contacto.
+Registrar y dar seguimiento a los clientes potenciales de Fresitas, segmentarlos según su ubicación e interés y facilitar el primer contacto por WhatsApp.
 
----
+**Módulo:** M3 CRM/Leads
 
-## US-CRM-01: Registro de prospectos (Leads)
-
-**Relación:** RF-010
-**Prioridad:** Media
-**Estimación (Puntos de Historia):** *Por definir en Sprint Planning*
-
-**Historia:**
-
-> **Como** Vendedor (o Administrador)
-> **Quiero** registrar los datos de contacto de una persona interesada
-> **Para** crear una base de datos centralizada de posibles compradores y evitar que se pierdan en chats informales.
-
-**Criterios de Aceptación:**
-
-1. El formulario debe solicitar los siguientes campos mínimos: Nombre completo, Teléfono (WhatsApp), y Origen del contacto (ej. Instagram, Referido, Local).
-2. El sistema debe validar que el número de teléfono no esté duplicado en la base de datos.
-3. Todo nuevo prospecto debe ingresar por defecto con el estado "Nuevo".
+**Requisitos:** RF-010, RF-011, RF-012
 
 ---
 
-## US-CRM-02: Segmentación de clientes
+## US-CRM-01 — Registrar un lead
 
-**Relación:** RF-011
-**Prioridad:** Baja
+**Como** Vendedor o Administrador General
 
-**Historia:**
+**Quiero** registrar un cliente potencial
 
-> **Como** Vendedor
-> **Quiero** clasificar a los prospectos por zona geográfica y nivel de interés
-> **Para** priorizar mis seguimientos diarios y enfocarme en los que están más cerca de comprar.
+**Para** conservar sus datos y darle seguimiento comercial.
 
-**Criterios de Aceptación:**
+**Criterios de aceptación:**
 
-1. La tabla de leads debe permitir asignar y modificar una "Zona" (ej. Norte, Centro, Sur).
-2. Se debe poder asignar un "Nivel de Interés" o "Temperatura" (Frío, Tibio, Caliente).
-3. La interfaz debe incluir filtros rápidos para visualizar rápidamente los leads por Zona y Temperatura.
+- Se registran nombre completo, teléfono de WhatsApp y origen (Instagram, referido o local).
+- El teléfono se valida y no puede duplicarse.
+- El lead se crea en estado **Nuevo**.
+- Se puede asociar una zona y una temperatura de interés.
+- El registro queda disponible para consulta y edición.
+
+**Trazabilidad:** RF-010, US-CRM-01.
 
 ---
 
-## US-CRM-03: Automatización inicial de contacto
+## US-CRM-02 — Segmentar un lead
 
-**Relación:** RF-012
-**Prioridad:** Baja
+**Como** Vendedor
 
-**Historia:**
+**Quiero** clasificar los leads por zona y temperatura de interés
 
-> **Como** Vendedor
-> **Quiero** enviar un mensaje de bienvenida predeterminado con un solo clic
-> **Para** responder más rápido a los nuevos interesados y ahorrar tiempo de escritura manual.
+**Para** priorizar el seguimiento comercial.
 
-**Criterios de Aceptación:**
+**Criterios de aceptación:**
 
-1. La tabla o el perfil del lead debe tener un botón de acción rápida llamado "Contactar por WhatsApp".
-2. Al presionar el botón, el sistema debe abrir WhatsApp Web o la aplicación de escritorio cargando el número del cliente.
-3. El mensaje debe estar pre-poblado con una plantilla estándar de Fresitas (ej. "¡Hola [Nombre]! Gracias por escribir a Fresitas, ¿en qué podemos ayudarte hoy?").
+- La zona puede ser Norte, Centro o Sur.
+- La temperatura puede ser Frío, Tibio o Caliente.
+- Se puede filtrar la lista por zona y temperatura.
+- La clasificación puede actualizarse en cualquier momento.
+- El cambio queda registrado con usuario y fecha.
+
+**Trazabilidad:** RF-011, US-CRM-02.
+
+---
+
+## US-CRM-03 — Contactar un lead por WhatsApp
+
+**Como** Vendedor
+
+**Quiero** generar un mensaje inicial para un lead
+
+**Para** iniciar la conversación sin escribir los datos manualmente.
+
+**Criterios de aceptación:**
+
+- El botón **Contactar por WhatsApp** abre WhatsApp Web o la aplicación con el número del lead.
+- El mensaje se genera con una plantilla prellenada y el nombre del contacto.
+- El vendedor puede editar el mensaje antes de enviarlo.
+- El sistema registra la fecha del último contacto.
+- No se envían mensajes masivos ni correos automáticos.
+
+**Trazabilidad:** RF-012, US-CRM-03.

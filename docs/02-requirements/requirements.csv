@@ -1,32 +1,32 @@
-"ID",Tipo,Modulo,Nombre,Descripcion,Prioridad,Estado
-RF-001,Funcional,Inventarios,Registro de movimientos,Registrar entradas y salidas de insumos.,Alta,Pendiente
-RF-002,Funcional,Inventarios,Control de stock,Actualizar el stock en tiempo real.,Alta,Pendiente
-RF-003,Funcional,Inventarios,Alertas de escasez,Generar alertas de insumos próximos a agotarse.,Media,Pendiente
-RF-004,Funcional,Inventarios,Reportes de inventario,Emitir reportes de inventario y costos.,Media,Pendiente
-RF-005,Funcional,Entregas,Registro de órdenes,Registrar órdenes de venta confirmadas.,Alta,Pendiente
-RF-006,Funcional,Entregas,Asignación de pedidos,Asignar repartidores a las órdenes de entrega.,Alta,Pendiente
-RF-007,Funcional,Entregas,Planificación de rutas,Planificar rutas de entrega básicas.,Media,Pendiente
-RF-008,Funcional,Entregas,Gestión de estados,"Permitir seguimiento del estado de las entregas (pendiente, en camino, entregado).",Alta,Pendiente
-RF-009,Funcional,Entregas,Confirmación digital,Confirmar entregas mediante firma o registro digital.,Alta,Pendiente
-RF-010,Funcional,CRM (Leads),Registro de prospectos,Registrar clientes potenciales (leads) en una base de datos.,Media,Pendiente
-RF-011,Funcional,CRM (Leads),Segmentación de clientes,Segmentar clientes por zona o tipo.,Baja,Pendiente
-RF-012,Funcional,CRM (Leads),Automatización inicial,"Automatizar el envío de mensajes iniciales (WhatsApp, correo).",Baja,Pendiente
-RF-013,Funcional,Catálogo Público,Visualización de productos,Permitir al cliente visualizar el catálogo de productos desde la web.,Alta,Pendiente
-RF-014,Funcional,Catálogo Público,Carrito de compras,Permitir al cliente estructurar su pedido agregando productos a un carrito.,Alta,Pendiente
-RF-015,Funcional,Catálogo Público,Checkout vía WhatsApp,Generar el pedido y redirigir al cliente a WhatsApp con los datos precargados.,Alta,Pendiente
-RF-016,Funcional,Gestión Comercial,Validación de pagos,Permitir al vendedor revisar y validar comprobantes de pago de los pedidos entrantes.,Alta,Pendiente
-RF-017,Funcional,Analítica,Dashboard interactivo,"Visualizar métricas clave (ventas mensuales, productos más vendidos) mediante gráficos.",Media,Pendiente
-RF-018,Funcional,Inventarios,Exportación PDF,Generar y descargar reportes formales de inventario y stock en formato PDF.,Media,Pendiente
-RF-019,Funcional,Seguridad,Gestión de roles y accesos,"Controlar el acceso diferenciado para Administrador, Vendedor y Cliente.",Alta,Pendiente
-RNF-001,No Funcional,UX/UI,Usabilidad,Interfaz sencilla y fácil de usar para usuarios con conocimientos básicos.,Alta,Pendiente
-RNF-002,No Funcional,Arquitectura,Multiplataforma,Acceso desde dispositivos móviles y PC.,Alta,Pendiente
-RNF-003,No Funcional,Rendimiento,Tiempo de respuesta,Tiempo de respuesta rápido (menos de 3 segundos por operación).,Media,Pendiente
-RNF-004,No Funcional,Seguridad,Protección de acceso,Seguridad en el manejo de datos (usuarios y clientes).,Alta,Pendiente
-RNF-005,No Funcional,Disponibilidad,Uptime,Disponibilidad mínima del sistema del 95%.,Alta,Pendiente
-RNF-006,No Funcional,Arquitectura,Escalabilidad,Escalabilidad para aumentar productos y clientes sin afectar el rendimiento.,Media,Pendiente
-RNF-007,No Funcional,Compatibilidad,Navegadores,"Compatibilidad con navegadores comunes (Chrome, Edge, Firefox).",Baja,Pendiente
-RNF-008,No Funcional,Seguridad,Backups,Respaldo automático de la base de datos.,Alta,Pendiente
-RNF-009,No Funcional,Legal,Normativas,Cumplimiento con normativas de protección de datos.,Alta,Pendiente
-RNF-010,No Funcional,Exportación,Formatos estándar,"Capacidad de generar reportes en formatos estándar (PDF, Excel).",Media,Pendiente
-RNF-011,No Funcional,Mantenimiento,Operatividad,Mantenimiento sencillo y bajo costo operativo.,Media,Pendiente
-RNF-012,No Funcional,Arquitectura,Concurrencia,Soporte multicliente (varios usuarios trabajando al mismo tiempo).,Alta,Pendiente
+ID,Tipo,Modulo,Nombre,Descripcion,Prioridad,Estado
+RF-001,RF,M1 Inventario,Registrar movimientos de inventario,Registrar entradas y salidas de productos e insumos con cantidad entera y usuario responsable,Alta,Pendiente
+RF-002,RF,M1 Inventario,Actualizar stock en tiempo real,Actualizar las existencias de productos e insumos después de cada movimiento o venta,Alta,Pendiente
+RF-003,RF,M1 Inventario,Generar alertas de stock bajo,Alertar cuando un producto o insumo alcance o baje de su stock mínimo configurado,Media,Pendiente
+RF-004,RF,M1 Inventario,Generar reportes de inventario,Generar reportes de existencias y costos para consulta y control,Media,Pendiente
+RF-005,RF,M2 Pedidos y Entregas,Registrar órdenes de venta,Registrar pedidos confirmados con cliente productos cantidades y total,Alta,Pendiente
+RF-006,RF,M2 Pedidos y Entregas,Asignar repartidores,Asignar una o varias órdenes a un usuario con rol Repartidor,Alta,Pendiente
+RF-007,RF,M2 Pedidos y Entregas,Planificar rutas de entrega,Agrupar y ordenar entregas en una ruta básica con fecha y responsable,Media,Pendiente
+RF-008,RF,M2 Pedidos y Entregas,Actualizar estados de entrega,Registrar el avance de la entrega en estados pendiente en camino entregado o fallido,Alta,Pendiente
+RF-009,RF,M2 Pedidos y Entregas,Confirmar entrega,Registrar la confirmación digital de la entrega o el motivo de una novedad,Alta,Pendiente
+RF-010,RF,M3 CRM/Leads,Registrar clientes potenciales,Registrar leads con nombre teléfono de WhatsApp y origen sin duplicar el teléfono,Media,Pendiente
+RF-011,RF,M3 CRM/Leads,Segmentar leads,Clasificar leads por zona e interés para apoyar el seguimiento comercial,Baja,Pendiente
+RF-012,RF,M3 CRM/Leads,Generar mensaje inicial de WhatsApp,Generar un mensaje prellenado para iniciar el contacto con un lead,Baja,Pendiente
+RF-013,RF,Transversal Catálogo,Visualizar catálogo público,Mostrar productos disponibles con nombre precio e imagen sin requerir autenticación,Alta,Pendiente
+RF-014,RF,Transversal Catálogo,Gestionar carrito de compras,Agregar modificar y eliminar productos del carrito antes del checkout,Alta,Pendiente
+RF-015,RF,Transversal Catálogo,Realizar checkout por WhatsApp,Enviar el pedido por WhatsApp con los datos del cliente y del carrito precargados,Alta,Pendiente
+RF-016,RF,M2 Pedidos y Entregas,Validar comprobantes de pago,Revisar el comprobante enviado por el cliente y aprobar o rechazar el pago manualmente,Alta,Pendiente
+RF-017,RF,Transversal Dashboard,Consultar dashboard,Mostrar indicadores de ventas inventario y entregas para la administración,Media,Pendiente
+RF-018,RF,M1 Inventario,Exportar reportes en PDF,Exportar reportes de inventario con fecha y hora de generación,Media,Pendiente
+RF-019,RF,Transversal Usuarios/Roles,Controlar acceso por roles,Restringir las funciones del portal privado según los cinco roles internos,Alta,Pendiente
+RNF-001,RNF,Transversal Usuarios/Roles,Usabilidad,Ofrecer una interfaz clara y consistente para los usuarios,Alta,Pendiente
+RNF-002,RNF,Transversal Usuarios/Roles,Compatibilidad responsive,Funcionar en navegadores de escritorio y dispositivos móviles,Alta,Pendiente
+RNF-003,RNF,Transversal Dashboard,Rendimiento,Responder las operaciones principales en menos de tres segundos,Media,Pendiente
+RNF-004,RNF,Transversal Usuarios/Roles,Seguridad,Proteger la información de usuarios y clientes,Alta,Pendiente
+RNF-005,RNF,Transversal Dashboard,Disponibilidad,Mantener una disponibilidad objetivo del noventa y cinco por ciento,Alta,Pendiente
+RNF-006,RNF,Transversal Dashboard,Escalabilidad,Soportar el crecimiento de productos clientes y pedidos,Media,Pendiente
+RNF-007,RNF,Transversal Usuarios/Roles,Compatibilidad de navegadores,Funcionar en Chrome Edge y Firefox,Baja,Pendiente
+RNF-008,RNF,M1 Inventario,Respaldo de información,Permitir copias de seguridad periódicas de la base de datos,Alta,Pendiente
+RNF-009,RNF,Transversal Usuarios/Roles,Protección de datos,Cumplir las normas aplicables de protección de datos personales,Alta,Pendiente
+RNF-010,RNF,M1 Inventario,Exportación de reportes,Exportar reportes en PDF y Excel,Media,Pendiente
+RNF-011,RNF,Transversal Dashboard,Mantenimiento,Conservar una estructura simple y documentada para facilitar el mantenimiento,Media,Pendiente
+RNF-012,RNF,Transversal Usuarios/Roles,Concurrencia,Soportar el acceso simultáneo de varios usuarios,Alta,Pendiente
