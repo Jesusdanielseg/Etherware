@@ -1,46 +1,66 @@
-# Proceso 04: Flujo de Autenticación y Seguridad (RBAC)
+# Proceso de autenticación y autorización
 
-**Descripción:** Este documento detalla cómo el sistema verifica la identidad para el acceso exclusivo al **Portal Privado** (Administradores y Vendedores) y cómo asegura el Control de Acceso Basado en Roles (RBAC). El Portal Público (Catálogo) es de libre acceso y no requiere autenticación.
+## 1. Propósito
 
-## 1. Reglas del Proceso
+Controlar el acceso al portal privado de Etherware, identificar al usuario y limitar las funciones según su rol. El portal público del Cliente no requiere autenticación.
 
-- **Acceso Dividido:** El cliente final no se autentica. El login aplica estrictamente para los empleados en la ruta administrativa.
-- **Criptografía:** Ninguna contraseña se almacena ni viaja en texto plano; se utilizan algoritmos de hashing seguro (ej. bcrypt).
-- **Prevención de Enumeración:** Los mensajes de error en el login deben ser genéricos ("Credenciales incorrectas") para evitar que atacantes descubran correos válidos.
-- **Sesión Stateless:** La sesión se maneja mediante un Token (JWT) almacenado en el navegador, el cual debe enviarse en la cabecera de cada petición al servidor.
-- **Seguridad en Backend:** La validación de permisos se hace de forma estricta en la API (servidor), no solo ocultando botones en la interfaz visual.
+## 2. Actores y roles
 
-## 2. Diagrama de Actividad (Mermaid)
+- **Administrador General**
+- **Encargado de Bodega**
+- **Coordinador Logístico**
+- **Vendedor**
+- **Repartidor**
+
+## 3. Reglas del proceso
+
+1. Solo los empleados internos acceden al portal privado.
+2. El inicio de sesión solicita correo y contraseña.
+3. Las contraseñas se almacenan con un hash seguro y una sal; nunca en texto plano.
+4. Si el correo o la contraseña son incorrectos, se muestra un mensaje genérico.
+5. La sesión se mantiene en el servidor y se cierra por inactividad.
+6. Cada solicitud a una función privada verifica la sesión y el rol antes de ejecutar la operación.
+7. El menú y los botones se adaptan al rol, pero la autorización real se valida en el servidor.
+8. Un usuario desactivado no puede iniciar sesión ni conservar una sesión activa.
+
+## 4. Flujo principal
 
 ```mermaid
 flowchart TD
-    classDef usuario fill:#e2e3e5,stroke:#6c757d,stroke-width:2px;
-    classDef frontend fill:#cce5ff,stroke:#007bff,stroke-width:2px;
-    classDef backend fill:#fff3cd,stroke:#ffc107,stroke-width:2px;
-    classDef alerta fill:#f8d7da,stroke:#dc3545,stroke-width:2px;
+    A[Empleado ingresa correo y contraseña] --> B{¿Credenciales válidas?}
+    B -- No --> C[Mostrar mensaje genérico]
+    C --> A
+    B -- Sí --> D[Crear sesión con usuario y rol]
+    D --> E[Redirigir al dashboard]
+    E --> F[Nueva solicitud a una función privada]
+    F --> G{¿Sesión válida?}
+    G -- No --> H[Redirigir al inicio de sesión]
+    G -- Sí --> I{¿Rol autorizado?}
+    I -- No --> J[Mostrar acceso denegado]
+    I -- Sí --> K[Ejecutar la operación]
+    K --> L[Registrar la acción si aplica]
+```
 
-    A(["Inicio: Empleado intenta acceder al Portal Privado"]):::usuario --> B["Ingresar Email y Contraseña"]:::frontend
-    B --> C{"¿Existe el Email?"}:::backend
-  
-    C -- No --> D["Mostrar error genérico: 'Credenciales inválidas'"]:::alerta
-    C -- Sí --> E{"¿Contraseña es correcta?"}:::backend
-  
-    E -- No --> D
-    E -- Sí --> F["Generar Token JWT con el Rol (Admin/Vendedor)"]:::backend
-  
-    F --> G["Guardar Token e ir al Dashboard Privado"]:::frontend
-  
-    G --> H(["Nueva Petición: Empleado intenta abrir un módulo"]):::usuario
-    H --> I["Enviar petición HTTP adjuntando el Token"]:::frontend
-    I --> J{"¿Token válido y no expirado?"}:::backend
-  
-    J -- No --> K["Destruir sesión y redirigir al Login"]:::alerta
-    J -- Sí --> L{"¿El Rol tiene permiso para esta acción?"}:::backend
-  
-    L -- No --> M["Bloquear y devolver error: 'Acceso Denegado 403'"]:::alerta
-    L -- Sí --> N["Ejecutar acción y devolver datos JSON"]:::backend
-  
-    D --> Z(["Fin del proceso"])
-    K --> Z
-    M --> Z
-    N --> Z
+## 5. Matriz de acceso por rol
+
+| Función | Administrador General | Encargado de Bodega | Coordinador Logístico | Vendedor | Repartidor |
+|---|---|---|---|---|---|
+| Dashboard | Sí | No | No | No | No |
+| Inventario | Sí | Sí | No | No | No |
+| Pedidos y pagos | Sí | No | Sí | Sí | No |
+| Entregas asignadas | Sí | No | Sí | No | Sí |
+| CRM/Leads | Sí | No | No | Sí | No |
+| Usuarios y roles | Sí | No | No | No | No |
+
+## 6. Flujos alternativos
+
+- **Sesión expirada:** se redirige al inicio de sesión conservando un mensaje informativo.
+- **Acceso no autorizado:** se muestra un mensaje de acceso denegado y se registra el intento.
+- **Usuario inactivo:** se rechaza el inicio de sesión.
+- **Cierre de sesión:** se invalida la sesión y se redirige al portal público.
+
+## 7. Trazabilidad
+
+- Requisitos: RF-019, RNF-004, RNF-009, RNF-012.
+- Historias: US-USR-01 a US-USR-03.
+- Casos de uso: CU-USR-01, CU-USR-02.

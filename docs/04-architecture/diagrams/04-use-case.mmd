@@ -1,0 +1,63 @@
+flowchart LR
+    Cliente([Cliente])
+    Vendedor([Vendedor])
+    Bodega([Encargado de Bodega])
+    Logistica([Coordinador Logístico])
+    Repartidor([Repartidor])
+    Admin([Administrador General])
+
+    subgraph Catalogo[Catálogo público]
+        C1(Consultar catálogo)
+        C2(Gestionar carrito)
+        C3(Checkout por WhatsApp)
+    end
+
+    subgraph Inventario[M1 Inventario]
+        I1(Registrar movimiento)
+        I2(Consultar stock)
+        I3(Revisar alertas)
+        I4(Generar reporte)
+    end
+
+    subgraph Pedidos[M2 Pedidos y Entregas]
+        E1(Registrar pedido)
+        E2(Validar pago)
+        E3(Asignar repartidor)
+        E4(Planificar ruta)
+        E5(Actualizar entrega)
+        E6(Confirmar entrega)
+    end
+
+    subgraph CRM[M3 CRM/Leads]
+        L1(Registrar lead)
+        L2(Segmentar lead)
+        L3(Contactar lead)
+    end
+
+    subgraph Seguridad[Usuarios y dashboard]
+        U1(Iniciar sesión)
+        U2(Administrar usuarios)
+        D1(Consultar dashboard)
+    end
+
+    Cliente --> C1
+    Cliente --> C2
+    Cliente --> C3
+    Vendedor --> E1
+    Vendedor --> E2
+    Vendedor --> L1
+    Vendedor --> L2
+    Vendedor --> L3
+    Bodega --> I1
+    Bodega --> I2
+    Bodega --> I3
+    Bodega --> I4
+    Logistica --> E3
+    Logistica --> E4
+    Repartidor --> E5
+    Repartidor --> E6
+    Admin --> U1
+    Admin --> U2
+    Admin --> D1
+    Admin --> I2
+    Admin --> I4

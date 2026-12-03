@@ -1,48 +1,87 @@
-# Proceso 02: Flujo de Gestión de Pedidos, Validaciones y Entregas
+# Proceso de pedidos y entregas
 
-**Descripción:** Este documento detalla el ciclo de vida completo de un pedido bajo la arquitectura híbrida: desde que el cliente lo genera en el catálogo web público, pasando por la validación del pago vía WhatsApp por parte del vendedor, hasta el despacho y entrega final.
+## 1. Propósito
 
-## 1. Reglas del Proceso
+Describir el ciclo de un pedido desde el catálogo público hasta la entrega, incluyendo la validación manual del pago, la preparación, la asignación de repartidores y el registro de novedades.
 
-- **Origen del Pedido:** La orden nace cuando el cliente confirma su carrito en el Portal Público. El sistema genera una pre-orden con estado **Pendiente de Pago** y redirige al cliente a WhatsApp.
-- **Validación Estricta:** El Vendedor es el único autorizado para cambiar el estado a **Validado** en el Portal Privado, y solo debe hacerlo tras verificar el comprobante de pago en WhatsApp.
-- **Impacto en Inventario:** Al pasar a estado **Validado**, el sistema descuenta automáticamente los productos del stock (conectando con el Proceso 01).
-- **Evidencia de Entrega:** Para pasar a estado **Entregado**, el repartidor debe confirmar la entrega y, en caso de fallo, es obligatorio registrar el motivo en el sistema.
+## 2. Actores
 
-## 2. Diagrama de Actividad (Mermaid)
+- **Cliente:** arma el pedido en el catálogo y lo envía por WhatsApp.
+- **Vendedor:** valida el pago y registra pedidos.
+- **Coordinador Logístico:** asigna repartidores y rutas.
+- **Repartidor:** actualiza el estado de la entrega y registra novedades.
+- **Administrador General:** supervisa el proceso.
+
+## 3. Estados del pedido
+
+| Estado | Descripción |
+|---|---|
+| **Pendiente de pago** | El pedido fue creado y espera la validación del comprobante. |
+| **Pago validado** | El vendedor aprobó el pago. |
+| **En preparación** | El pedido se está alistando para despacho. |
+| **Asignada** | El pedido tiene un repartidor asignado. |
+| **En camino** | El repartidor inició el desplazamiento. |
+| **Entregado** | La entrega fue confirmada. |
+| **Fallido** | No se pudo completar la entrega; se registra el motivo. |
+| **Reprogramado** | La entrega se reprograma para otra fecha. |
+| **Cancelado** | El pago fue rechazado o el pedido se anuló. |
+
+## 4. Reglas del proceso
+
+1. El pedido nace como **Pendiente de pago** cuando el cliente envía el checkout por WhatsApp.
+2. Solo el Vendedor o el Administrador General pueden validar o rechazar un pago.
+3. El stock de productos se descuenta cuando el pago es aprobado, no cuando se crea la pre-orden.
+4. Si el pago se rechaza, el pedido queda **Cancelado** y se registra el motivo.
+5. Solo el Coordinador Logístico o el Administrador General asignan repartidores.
+6. El repartidor solo puede actualizar las entregas que tiene asignadas.
+7. Una entrega fallida debe registrar el motivo y puede marcarse como **Reprogramada**.
+8. La confirmación de entrega registra el nombre de quien recibe, la fecha, la hora y una nota opcional.
+9. El dashboard refleja los cambios de estado sin necesidad de actualización manual.
+
+## 5. Flujo principal
 
 ```mermaid
 flowchart TD
-    %% Definición de Actores
-    classDef cliente fill:#e9ecef,stroke:#6c757d,stroke-width:2px;
-    classDef vendedor fill:#d4edda,stroke:#28a745,stroke-width:2px;
-    classDef repartidor fill:#fff3cd,stroke:#ffc107,stroke-width:2px;
-    classDef sistema fill:#cce5ff,stroke:#007bff,stroke-width:2px;
-
-    A([Inicio: Cliente en Catálogo Web]) --> B[Armar carrito y confirmar]:::cliente
-    B --> C[Sistema crea pre-orden]:::sistema
-    C --> D[Estado: Pendiente de Pago]:::sistema
-    D --> E[Redirección a WhatsApp con detalle del pedido]:::cliente
-  
-    E --> F[Recibir mensaje y solicitar comprobante]:::vendedor
-    F --> G{¿Pago válido?}
-  
-    G -- No --> H[Anular orden]:::vendedor
-    H --> I[Estado: Cancelado]:::sistema
-  
-    G -- Sí --> J[Aprobar pedido en Portal Privado]:::vendedor
-    J --> K[Estado: Validado / Preparación]:::sistema
-    K --> L[Asignar Repartidor y organizar ruta]:::vendedor
-    L --> M[Estado: En camino]:::sistema
-    M --> N{¿Entrega Exitosa?}
-  
-    N -- Sí --> O[Confirmar entrega / Capturar evidencia]:::repartidor
-    O --> P[Estado: Entregado]:::sistema
-  
-    N -- No --> Q[Registrar motivo del fallo]:::repartidor
-    Q --> R[Estado: Fallida / Reprogramar]:::sistema
-  
-    I --> S([Fin del proceso])
-    P --> S
-    R --> S
+    A[Cliente arma el carrito] --> B[Checkout por WhatsApp]
+    B --> C[Pre-orden: Pendiente de pago]
+    C --> D[Vendedor revisa el comprobante]
+    D --> E{¿Pago válido?}
+    E -- No --> F[Cancelar pedido y registrar motivo]
+    E -- Sí --> G[Pago validado y descuento de stock]
+    G --> H[En preparación]
+    H --> I[Asignar repartidor]
+    I --> J[Asignada]
+    J --> K[Planificar ruta]
+    K --> L[En camino]
+    L --> M{¿Entrega exitosa?}
+    M -- Sí --> N[Confirmar entrega]
+    M -- No --> O[Registrar novedad]
+    O --> P{¿Se reprograma?}
+    P -- Sí --> Q[Reprogramado]
+    P -- No --> R[Fallido]
+    N --> S[Entregado]
 ```
+
+## 6. Flujos alternativos
+
+- **Pago rechazado:** se cancela la orden y se libera cualquier reserva.
+- **Pedido sin stock suficiente:** se informa al vendedor antes de confirmar la orden.
+- **Repartidor no disponible:** el coordinador reasigna la entrega.
+- **Entrega fallida:** se registra el motivo y se decide si se reprograma o se cancela.
+- **Cambio de estado no autorizado:** el sistema rechaza la operación y conserva el estado anterior.
+
+## 7. Pantallas relacionadas
+
+- Checkout público.
+- Lista de pedidos.
+- Detalle y validación de pago.
+- Asignación de repartidor.
+- Ruta de entrega.
+- Vista móvil del repartidor.
+- Dashboard de entregas.
+
+## 8. Trazabilidad
+
+- Requisitos: RF-005, RF-006, RF-007, RF-008, RF-009, RF-016.
+- Historias: US-ENT-01 a US-ENT-06, US-CAT-03.
+- Casos de uso: CU-ENT-01 a CU-ENT-06.

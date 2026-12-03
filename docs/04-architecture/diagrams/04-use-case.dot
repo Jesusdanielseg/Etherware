@@ -1,0 +1,69 @@
+digraph EtherwareUseCases {
+    graph [rankdir=LR, fontname="Helvetica", fontsize=12, splines=true, nodesep=0.35, ranksep=0.8];
+    node [fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+    Cliente [shape=box, style="rounded,filled", fillcolor="#E8F1FB", label="Cliente"];
+    Vendedor [shape=box, style="rounded,filled", fillcolor="#E8F1FB", label="Vendedor"];
+    Bodega [shape=box, style="rounded,filled", fillcolor="#E8F1FB", label="Encargado de Bodega"];
+    Logistica [shape=box, style="rounded,filled", fillcolor="#E8F1FB", label="Coordinador Logístico"];
+    Repartidor [shape=box, style="rounded,filled", fillcolor="#E8F1FB", label="Repartidor"];
+    Admin [shape=box, style="rounded,filled", fillcolor="#E8F1FB", label="Administrador General"];
+
+    subgraph cluster_catalogo {
+        label="Catálogo público"; style="rounded,dashed"; color="#888888";
+        C1 [shape=ellipse, label="Consultar catálogo"];
+        C2 [shape=ellipse, label="Gestionar carrito"];
+        C3 [shape=ellipse, label="Checkout por WhatsApp"];
+    }
+    subgraph cluster_inventario {
+        label="M1 Inventario"; style="rounded,dashed"; color="#888888";
+        I1 [shape=ellipse, label="Registrar movimiento"];
+        I2 [shape=ellipse, label="Consultar stock"];
+        I3 [shape=ellipse, label="Revisar alertas"];
+        I4 [shape=ellipse, label="Generar reporte"];
+    }
+    subgraph cluster_pedidos {
+        label="M2 Pedidos y Entregas"; style="rounded,dashed"; color="#888888";
+        E1 [shape=ellipse, label="Registrar pedido"];
+        E2 [shape=ellipse, label="Validar pago"];
+        E3 [shape=ellipse, label="Asignar repartidor"];
+        E4 [shape=ellipse, label="Planificar ruta"];
+        E5 [shape=ellipse, label="Actualizar entrega"];
+        E6 [shape=ellipse, label="Confirmar entrega"];
+    }
+    subgraph cluster_crm {
+        label="M3 CRM/Leads"; style="rounded,dashed"; color="#888888";
+        L1 [shape=ellipse, label="Registrar lead"];
+        L2 [shape=ellipse, label="Segmentar lead"];
+        L3 [shape=ellipse, label="Contactar lead"];
+    }
+    subgraph cluster_seguridad {
+        label="Usuarios y dashboard"; style="rounded,dashed"; color="#888888";
+        U1 [shape=ellipse, label="Iniciar sesión"];
+        U2 [shape=ellipse, label="Administrar usuarios"];
+        D1 [shape=ellipse, label="Consultar dashboard"];
+    }
+
+    Cliente -> C1;
+    Cliente -> C2;
+    Cliente -> C3;
+    Vendedor -> E1;
+    Vendedor -> E2;
+    Vendedor -> L1;
+    Vendedor -> L2;
+    Vendedor -> L3;
+    Bodega -> I1;
+    Bodega -> I2;
+    Bodega -> I3;
+    Bodega -> I4;
+    Logistica -> E3;
+    Logistica -> E4;
+    Repartidor -> E5;
+    Repartidor -> E6;
+    Admin -> U1;
+    Admin -> U2;
+    Admin -> D1;
+    Admin -> I2;
+    Admin -> I4;
+}

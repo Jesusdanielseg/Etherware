@@ -1,42 +1,59 @@
-# Proceso 03: Flujo de Gestión de Clientes Potenciales (CRM)
+# Proceso de gestión de leads
 
-**Descripción:** Este documento modela el embudo de captación comercial de Fresitas. Define los pasos desde que un cliente potencial inicia contacto (principalmente derivado del Catálogo Web hacia WhatsApp) hasta que su información es centralizada y clasificada en el Portal Privado.
+## 1. Propósito
 
-## 1. Reglas del Proceso
+Registrar clientes potenciales, evitar duplicados, segmentar el interés y facilitar el primer contacto por WhatsApp.
 
-- **Identificador Único:** El número de teléfono de WhatsApp es la llave primaria (PK lógica) del cliente. El sistema bloquea la creación de leads duplicados con el mismo número.
-- **Origen Omnicanal:** Un lead puede originarse automáticamente (cuando el cliente usa el carrito web y salta a WhatsApp) o manualmente (si el vendedor lo capta por Instagram/Facebook y lo registra en el sistema).
-- **Clasificación Rápida:** Todo lead nuevo ingresa en estado predeterminado "Nuevo" o "En Negociación" y el vendedor debe actualizar su temperatura (Frío, Tibio, Caliente) según la interacción.
-- **Enlace de Retorno:** Para leads registrados manualmente, el sistema genera dinámicamente un enlace de WhatsApp Web/App (`wa.me`) para facilitar el seguimiento con un solo clic sin salir del ERP.
+## 2. Actores
 
-## 2. Diagrama de Actividad (Mermaid)
+- **Vendedor:** registra, clasifica y contacta leads.
+- **Administrador General:** supervisa la gestión comercial.
+- **Cliente potencial:** proporciona sus datos en el catálogo o en un contacto directo.
+
+## 3. Reglas del proceso
+
+1. El teléfono de WhatsApp es el identificador lógico del lead y no puede duplicarse.
+2. Un lead puede originarse en el catálogo, Instagram, un referido o un contacto local.
+3. El estado inicial es **Nuevo**.
+4. La segmentación usa zona (Norte, Centro o Sur) y temperatura de interés (Frío, Tibio o Caliente).
+5. El contacto se realiza mediante un enlace `wa.me` con un mensaje prellenado; no se envían mensajes masivos.
+6. Cada cambio de estado o clasificación registra el usuario y la fecha.
+7. El lead puede convertirse en cliente cuando se registra un pedido.
+
+## 4. Flujo principal
 
 ```mermaid
 flowchart TD
-    classDef cliente fill:#e9ecef,stroke:#6c757d,stroke-width:2px;
-    classDef vendedor fill:#d4edda,stroke:#28a745,stroke-width:2px;
-    classDef sistema fill:#cce5ff,stroke:#007bff,stroke-width:2px;
-    classDef externo fill:#f8d7da,stroke:#dc3545,stroke-width:2px;
-
-    %% Orígenes del Lead
-    A1(["Origen: Cliente desde Catálogo Web"]):::cliente --> B["Vendedor recibe mensaje estructurado en WhatsApp"]:::vendedor
-    A2(["Origen: Contacto manual por Redes Sociales"]):::cliente --> B
-  
-    B --> C["Vendedor ingresa teléfono en módulo CRM (Portal Privado)"]:::vendedor
-    C --> D{"¿Teléfono ya existe?"}:::sistema
-  
-    D -- Sí --> E["Mostrar perfil existente y actualizar historial"]:::sistema
-    D -- No --> F["Guardar nuevo Lead con estado 'Nuevo'"]:::sistema
-  
-    F --> G["Clasificar Zona y Temperatura del Lead"]:::vendedor
-  
-    %% Acción de seguimiento
-    G --> H{"¿Requiere seguimiento posterior?"}
-    H -- Sí --> I["Clic en 'Contactar por WhatsApp'"]:::vendedor
-    I --> J["Sistema genera URL dinámica wa.me"]:::sistema
-    J --> K["Abrir chat en WhatsApp para retomar venta"]:::externo
-    H -- No --> L(["Fin del proceso: Esperar respuesta"])
-  
-    E --> L
-    K --> L
+    A[Cliente desde el catálogo o contacto manual] --> B[Vendedor ingresa el teléfono]
+    B --> C{¿El teléfono existe?}
+    C -- Sí --> D[Mostrar perfil e historial del lead]
+    C -- No --> E[Crear lead en estado Nuevo]
+    E --> F[Clasificar zona y temperatura]
+    D --> F
+    F --> G{¿Se realizará seguimiento?}
+    G -- Sí --> H[Generar enlace de WhatsApp]
+    H --> I[Vendedor envía el mensaje]
+    I --> J[Registrar fecha de último contacto]
+    G -- No --> K[Fin]
+    J --> K
 ```
+
+## 5. Flujos alternativos
+
+- **Teléfono duplicado:** se muestra el lead existente y se evita crear otro registro.
+- **Datos incompletos:** se solicitan nombre y teléfono como mínimo.
+- **Lead sin interés:** se puede marcar como cerrado o descartado sin eliminarlo.
+- **Cambio de zona o temperatura:** se registra la actualización para conservar el historial.
+
+## 6. Pantallas relacionadas
+
+- Lista de leads.
+- Formulario de registro y edición.
+- Filtros por zona y temperatura.
+- Detalle del lead con botón de WhatsApp.
+
+## 7. Trazabilidad
+
+- Requisitos: RF-010, RF-011, RF-012.
+- Historias: US-CRM-01 a US-CRM-03.
+- Casos de uso: CU-CRM-01 a CU-CRM-03.
