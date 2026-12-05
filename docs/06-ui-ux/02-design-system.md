@@ -57,7 +57,7 @@ El desarrollo front-end debe cumplir con los 5 criterios fundamentales aplicados
 1. **Facilidad de aprendizaje:** El cliente público no requiere registro ni inicio de sesión; el flujo es lineal: explorar catálogo, ajustar carrito y enviar pedido a WhatsApp.
 2. **Eficiencia de uso:** Minimizar los clics. El acceso al carrito con contador dinámico está siempre visible en la barra superior y el checkout solicita únicamente los datos indispensables (nombre, teléfono, barrio, dirección y método de pago).
 3. **Memorabilidad:** Uso de iconografía universal y consistente (carrito para compras, lupa para búsqueda, usuario para acceso interno, icono de WhatsApp para envío y badges de color para estados).
-4. **Prevención de errores:** Deshabilitar el botón de envío si el carrito está vacío o si faltan campos obligatorios en el checkout, mostrando mensajes de validación claros antes de abrir la API de WhatsApp.
+4. **Prevención de errores:** Deshabilitar el botón de envío si el carrito está vacío o si faltan campos obligatorios en el checkout, mostrando mensajes de validación claros antes de abrir WhatsApp.
 5. **Satisfacción subjetiva:** Garantizar una experiencia visual agradable mediante jerarquía clara, espacios en blanco equilibrados y una paleta coherente sin sobrecarga cromática.
 
 ---

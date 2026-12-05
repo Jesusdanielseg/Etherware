@@ -1,67 +1,103 @@
-# Visión General de la Arquitectura
+# Arquitectura general
 
-**Descripción:** Este documento define el patrón de diseño, la pila tecnológica (Tech Stack) y el modelo de componentes del sistema híbrido Etherware, garantizando la escalabilidad y el cumplimiento de los requerimientos no funcionales (multiplataforma, seguridad y rendimiento).
+## 1. Enfoque
 
-## 1. Patrón de Diseño
+Etherware se construye como una aplicación web Java organizada con el patrón **MVC simple**:
 
-El sistema implementa una arquitectura **Cliente-Servidor (API REST)** con separación estricta de entornos en la capa de presentación.
+- **Vista:** JSP, HTML5, CSS3 y JavaScript.
+- **Controlador:** Jakarta Servlets que reciben las solicitudes HTTP y coordinan la operación.
+- **Modelo:** clases de dominio y DAO que representan y persisten los datos.
+- **Persistencia:** JDBC con SQL explícito sobre una base de datos relacional.
 
-- **Vista (Frontend Híbrido):** Desacoplada del servidor. Se divide en dos entornos visuales:
-  - *Portal Público:* Catálogo interactivo y carrito de compras orientado a clientes finales.
-  - *Portal Privado:* Interfaz administrativa (ERP) protegida por autenticación para vendedores y administrador.
-- **Controlador (Backend/API):** Centraliza la lógica de negocio, la validación de roles (RBAC), la generación de reportes documentales y la orquestación de procesos.
-- **Modelo (Persistencia):** Capa de abstracción de datos (ORM) que gestiona la comunicación con la base de datos relacional.
+La aplicación se ejecuta en Apache Tomcat 10.1 y se empaqueta como archivo WAR con Maven. El portal público y el privado se sirven desde la misma aplicación web, con sesiones del servidor para el personal interno.
 
-## 2. Pila Tecnológica (Tech Stack)
+## 2. Capas
 
-- **Frontend:** HTML5, CSS3, JavaScript Vanilla, Bootstrap (Maquetación ágil), Chart.js (Gráficos del Dashboard).
-- **Backend:** Python (Framework FastAPI).
-- **Generación de Reportes:** ReportLab o WeasyPrint (Generación de PDFs).
-- **ORM:** SQLAlchemy / SQLModel.
-- **Base de Datos:** SQLite (Desarrollo local) / PostgreSQL (Producción Cloud).
-- **Control de Versiones:** Git / GitHub.
+| Capa | Responsabilidad | Tecnología |
+|---|---|---|
+| Presentación | Formularios, tablas, navegación y mensajes al usuario | JSP, HTML5, CSS3, JavaScript |
+| Control | Atender solicitudes, validar datos de entrada y decidir la vista o redirección | Jakarta Servlets |
+| Dominio y servicios | Reglas de negocio, cálculos y coordinación de operaciones | Clases Java |
+| Persistencia | Consultas, transacciones y mapeo de resultados | JDBC, DAO, SQL |
+| Datos | Almacenamiento relacional | MySQL/MariaDB (decisión pendiente en ADR-002) |
+| Servicios externos | Enlace de WhatsApp para pedidos y contacto | WhatsApp Web / `wa.me` |
 
-## 3. Diagrama de Componentes
+## 3. Módulos
+
+- **M1 Inventario:** productos, insumos, movimientos, stock, alertas y reportes.
+- **M2 Pedidos y Entregas:** pedidos, pagos manuales, repartidores, rutas y estados.
+- **M3 CRM/Leads:** prospectos, segmentación y contacto por WhatsApp.
+- **Transversal Catálogo:** consulta pública, carrito y checkout.
+- **Transversal Usuarios/Roles:** autenticación y autorización.
+- **Transversal Dashboard:** indicadores de ventas, inventario y entregas.
+
+## 4. Flujo de una solicitud
+
+1. El navegador envía una solicitud HTTP a Tomcat.
+2. Un Servlet verifica la sesión y el rol cuando la ruta es privada.
+3. El Servlet valida los datos y llama al servicio o DAO correspondiente.
+4. El DAO ejecuta la operación con JDBC dentro de una transacción cuando aplica.
+5. El Servlet redirige a una JSP o devuelve una respuesta con el resultado.
+6. La vista presenta la información y los mensajes de validación.
 
 ```mermaid
-flowchart TD
-    %% Estilos
-    classDef public fill:#cce5ff,stroke:#007bff,stroke-width:2px;
-    classDef private fill:#e2e3e5,stroke:#6c757d,stroke-width:2px;
-    classDef backend fill:#fff3cd,stroke:#ffc107,stroke-width:2px;
-    classDef db fill:#d4edda,stroke:#28a745,stroke-width:2px;
-    classDef api fill:#f8d7da,stroke:#dc3545,stroke-width:2px;
+flowchart LR
+    U[Cliente o usuario interno] -->|HTTP| T[Tomcat 10.1]
+    T --> S[Servlets / Controladores]
+    S --> D[Servicios y reglas de negocio]
+    D --> A[DAOs con JDBC]
+    A --> BD[(MySQL / MariaDB)]
+    S --> J[JSP y vistas HTML]
+    J --> U
+    S --> W[WhatsApp Web / wa.me]
+```
 
-    subgraph Frontend [Capa de Presentación - Cliente]
-        Pub[Portal Público: Catálogo y Carrito]:::public
-        Priv[Portal Privado: Dashboard y Gestión]:::private
-    end
+## 5. Decisiones técnicas
 
-    subgraph Backend [Capa de Lógica - Servidor FastAPI]
-        Auth[Gestor de Seguridad/Roles]:::backend
-        Ventas[Controlador de Pedidos]:::backend
-        Inv[Controlador de Inventarios]:::backend
-        Ent[Gestor de Entregas]:::backend
-        CRM[Gestor de Leads]:::backend
-        Stats[Motor Estadístico y Generador PDF]:::backend
-      
-        Auth --> Ventas & Inv & Ent & CRM & Stats
-    end
+- **Java 17 LTS** y **Maven** para compilar y empaquetar.
+- **Jakarta Servlets/JSP** sobre Tomcat 10.1.
+- **JDBC plano** para las operaciones de datos, con `PreparedStatement` y cierre de recursos.
+- **Sesiones del servidor** para el portal privado; el Cliente público no se autentica.
+- **Validación en servidor** además de las comprobaciones básicas del navegador.
+- **Transacciones** para movimientos de inventario, pagos y operaciones que afectan varias tablas.
+- **Reportes PDF** generados en el servidor con una librería Java que se definirá en la implementación.
+- **Git/GitHub** para el control de versiones.
 
-    subgraph Modelo [Capa de Persistencia]
-        ORM[ORM SQLAlchemy]:::db
-        SQL[(Base de Datos Relacional)]:::db
+## 6. Organización del código
 
-        ORM <-->|Conexión Corta| SQL
-    end
+```text
+src/backend/
+├── src/main/java/com/etherware/
+│   ├── comun/          Utilidades, conexión y sesión
+│   ├── inventario/     Modelo, DAO y servlets de M1
+│   ├── pedidos/        Modelo, DAO y servlets de M2
+│   ├── crm/            Modelo, DAO y servlets de M3
+│   ├── catalogo/       Catálogo público y carrito
+│   ├── usuarios/       Autenticación y roles
+│   └── dashboard/      Indicadores
+└── src/main/webapp/
+    ├── WEB-INF/views/  JSP del portal privado
+    ├── css/            Estilos
+    ├── js/             Validaciones y comportamiento
+    └── index.jsp       Punto de entrada público
+```
 
-    %% API Externa y Flujo de salida
-    Whatsapp[WhatsApp: Validación y Pago]:::api
+La estructura exacta se ajustará al crear el proyecto Maven, manteniendo la separación por módulo y una capa común para conexión y utilidades.
 
-    %% Relaciones
-    Pub -.->|Envía Pedido| Whatsapp
-    Priv <-->|Peticiones HTTP/JSON| Auth
-    Whatsapp -.->|Vendedor valida| Priv
-    
-    Ventas & Inv & Ent & CRM & Stats <--> ORM
-    CRM -.->|Genera enlace| Whatsapp
+## 7. Calidad y seguridad
+
+- Las contraseñas se almacenan con hash y sal.
+- Las credenciales de base de datos se leen de variables de entorno o configuración externa.
+- Las rutas privadas validan sesión y rol en el servidor.
+- Los formularios validan campos obligatorios, longitudes, fechas, números y formatos.
+- Las operaciones que modifican varias tablas usan transacciones.
+- Los errores se registran para diagnóstico y se muestran al usuario con mensajes comprensibles.
+
+## 8. Documentos relacionados
+
+- Casos de uso: `04-use-case.md`.
+- Diagrama de clases: `02-class-diagram.md`.
+- Despliegue: `03-deployment-diagram.md`.
+- Requisitos y trazabilidad: `docs/02-requirements/`.
+- Procesos: `docs/03-processes/`.
+- Decisiones: `docs/12-decisions/`.

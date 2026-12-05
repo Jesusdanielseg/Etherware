@@ -1,53 +1,80 @@
-# Diagrama de Despliegue (Infraestructura)
+# Diagrama de despliegue
 
-**Descripción:** Este documento detalla la topología física y de red sobre la cual se ejecutará Etherware en un entorno de producción. Define los nodos de hardware, los servicios de software y la integración con plataformas externas (WhatsApp) bajo el modelo híbrido.
+## 1. Enfoque
 
-## 1. Nodos de Infraestructura
+La aplicación se despliega como un archivo WAR sobre Apache Tomcat 10.1. El navegador del Cliente o del usuario interno se comunica por HTTP/HTTPS con Tomcat; la aplicación accede a la base de datos relacional mediante JDBC.
 
-La arquitectura opera sobre una topología distribuida de cuatro ejes:
+Para el entorno local de desarrollo se puede ejecutar Tomcat y la base de datos en la misma máquina. En un entorno de producción, la base de datos y el servidor de aplicaciones pueden ubicarse en hosts separados dentro de la misma red privada.
 
-1. **Capa Cliente (Dispositivos Externos):** Smartphones o PCs de los clientes finales accediendo al catálogo público a través de internet.
-2. **Capa Operativa (Sede Fresitas):** Computadoras de escritorio o tablets utilizadas por los Vendedores y el Administrador en la red local o mediante VPN/Internet seguro.
-3. **Capa de Aplicación (Cloud VPS):** Servidor en la nube que aloja la API REST (Python/FastAPI), despacha los archivos estáticos de ambos portales y procesa la generación de reportes en PDF.
-4. **Capa de Persistencia y Servicios:** Base de datos relacional aislada y la pasarela de salida hacia la aplicación de WhatsApp del usuario.
-
-## 2. Diagrama de Despliegue (Mermaid)
+## 2. Topología
 
 ```mermaid
-flowchart TD
-    %% Estilos de Nodos
-    classDef external fill:#f8d7da,stroke:#dc3545,stroke-width:2px;
-    classDef client fill:#e9ecef,stroke:#6c757d,stroke-width:2px;
-    classDef server fill:#cce5ff,stroke:#007bff,stroke-width:2px;
-    classDef db fill:#d4edda,stroke:#28a745,stroke-width:2px;
-
-    subgraph Nodos de Usuario [Entorno Cliente]
-        MovilCliente["📱 Dispositivo del Cliente <br> Navegador Web"]:::client
-        PCAdmin["💻 PC Sede Fresitas <br> (Admin/Vendedor)"]:::client
+flowchart TB
+    subgraph Clientes
+        C[Cliente - navegador móvil o escritorio]
+        E[Empleado interno - navegador]
     end
 
-    subgraph Nodo de Producción [Servidor Cloud Host]
-        UI["🌐 Servidor Web <br> (Catálogo Público y ERP Privado)"]:::server
-        API["⚙️ Controlador Central <br> API REST - FastAPI"]:::server
-        PDF["📄 Motor de Reportes <br> Generación PDF"]:::server
-        
-        UI <--> API
-        API <--> PDF
+    subgraph Aplicacion[Servidor de aplicaciones]
+        T[Apache Tomcat 10.1]
+        W[Etherware WAR]
+        T --> W
     end
 
-    subgraph Nodos de Persistencia
-        DB[("🗄️ Motor Relacional <br> PostgreSQL")]:::db
-    end
-    
-    subgraph Servicios Externos
-        WPP["💬 Ecosistema WhatsApp <br> (App Nativa / Web)"]:::external
+    subgraph Datos[Servidor de base de datos]
+        DB[(MySQL / MariaDB)]
     end
 
-    %% Conexiones y Protocolos
-    MovilCliente <-->|HTTPS| UI
-    PCAdmin <-->|HTTPS Seguro| UI
-    
-    MovilCliente -.->|Redirección| WPP
-    PCAdmin -.->|Validación Manual| WPP
-    
-    API <-->|Conexión Corta TCP| DB
+    WA[WhatsApp Web / wa.me]
+
+    C -->|HTTPS| T
+    E -->|HTTPS| T
+    W -->|JDBC| DB
+    C -->|Enlace de pedido| WA
+    E -->|Contacto manual| WA
+```
+
+## 3. Componentes
+
+| Componente | Responsabilidad |
+|---|---|
+| Navegador del Cliente | Consultar catálogo, carrito y checkout; abrir WhatsApp. |
+| Navegador del empleado | Acceder al portal privado según su rol. |
+| Tomcat 10.1 | Ejecutar la aplicación Java, gestionar sesiones y servir JSP/HTML. |
+| Aplicación Etherware | Controladores, reglas de negocio, DAO y generación de reportes. |
+| Base de datos | Persistir usuarios, productos, insumos, pedidos, pagos, entregas y leads. |
+| WhatsApp | Canal externo para enviar pedidos y contactar leads; no reemplaza la validación interna. |
+
+## 4. Requisitos del entorno
+
+- JDK 17.
+- Maven 3.9 o superior.
+- Apache Tomcat 10.1.
+- MySQL o MariaDB; la decisión se cerrará en ADR-002.
+- Driver JDBC compatible con el motor elegido.
+- Variables de entorno para la URL de conexión, usuario y contraseña.
+
+## 5. Despliegue local
+
+1. Crear la base de datos y ejecutar el esquema aprobado.
+2. Configurar las variables de entorno de conexión.
+3. Compilar el proyecto con Maven y generar el WAR.
+4. Copiar el WAR en el directorio de despliegue de Tomcat.
+5. Iniciar Tomcat y abrir la aplicación en el navegador.
+6. Verificar el acceso público y el inicio de sesión del personal interno.
+
+## 6. Consideraciones de producción
+
+- Usar HTTPS para proteger credenciales y datos de clientes.
+- Mantener la base de datos en una red privada y limitar el acceso al usuario de la aplicación.
+- Programar copias de seguridad periódicas.
+- Configurar el cierre de sesión por inactividad.
+- Revisar los registros de errores sin exponer detalles técnicos al usuario.
+- Mantener separadas las credenciales de desarrollo y producción.
+
+## 7. Relación con otros documentos
+
+- Arquitectura general: `01-architecture-overview.md`.
+- Modelo de clases: `02-class-diagram.md`.
+- Casos de uso: `04-use-case.md`.
+- Decisiones de base de datos: `docs/12-decisions/ADR-002-motor-base-datos.md` y `ADR-004-reconciliacion-esquema-bd.md`.
