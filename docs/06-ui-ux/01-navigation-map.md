@@ -73,13 +73,13 @@ El Repartidor accede desde un dispositivo móvil a una vista simplificada con:
 Los wireframes de referencia están en `docs/06-ui-ux/wireframes/`:
 
 - `01-catalog.png`
-- `02-product-detail.png`
-- `03-cart.png`
-- `04-checkout.png`
-- `05-login.png`
-- `06-dashboard.png`
-- `07-inventory.png`
-- `08-orders.png`
+- `02-cart.png`
+- `03-checkout.png`
+- `04-login.png`
+- `05-dashboard.png`
+- `06-inventory.png`
+- `07-orders.png`
+- `08-crm.png`
 - `09-mobile-courier.png`
 
 ## 7. Trazabilidad

@@ -48,7 +48,7 @@ El frontend existente se conserva como referencia visual y se integrará con la 
 │   ├── 05-database/         Diccionario, modelo entidad-relación y diagramas
 │   ├── 06-ui-ux/            Navegación, sistema de diseño y wireframes
 │   ├── 07-api/              Documentación de interfaces, si aplica
-│   ├── 08-testing/          Planes y evidencias de pruebas
+│   ├── 08-testing/          Planes y resultados de pruebas
 │   ├── 09-deployment/       Despliegue y configuración
 │   ├── 10-maintenance/      Mantenimiento y soporte
 │   ├── 11-user-guides/      Guías de usuario

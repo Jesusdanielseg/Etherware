@@ -62,7 +62,7 @@ Gestionar el ciclo completo de un pedido: registro de la orden, validación manu
 
 **Criterios de aceptación:**
 
-- Se muestran las órdenes en estado **En preparación** o **Pendiente de asignación**.
+- Se muestran las órdenes en estado **En preparación** pendientes de asignación.
 - El selector incluye únicamente usuarios con rol Repartidor.
 - Se pueden seleccionar varias órdenes para un mismo repartidor.
 - La orden queda en estado **Asignada** y muestra el repartidor responsable.
