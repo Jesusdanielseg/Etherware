@@ -84,4 +84,4 @@ flowchart TD
 
 - Requisitos: RF-005, RF-006, RF-007, RF-008, RF-009, RF-016.
 - Historias: US-ENT-01 a US-ENT-06, US-CAT-03.
-- Casos de uso: CU-ENT-01 a CU-ENT-06.
+- Casos de uso: CU-CAT-01, CU-CAT-02, CU-PED-01, CU-PED-02, CU-LOG-01, CU-REP-01 y CU-REP-02.

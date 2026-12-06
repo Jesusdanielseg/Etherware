@@ -72,4 +72,4 @@ flowchart TD
 
 - Requisitos: RF-001, RF-002, RF-003, RF-004, RF-018.
 - Historias: US-INV-01 a US-INV-04.
-- Casos de uso: CU-INV-01 a CU-INV-04.
+- Casos de uso: CU-INV-01, CU-INV-02 y CU-INV-03.

@@ -1,63 +1,87 @@
 flowchart LR
     Cliente([Cliente])
+    UsuarioInterno([Usuario interno])
     Vendedor([Vendedor])
     Bodega([Encargado de Bodega])
     Logistica([Coordinador Logístico])
     Repartidor([Repartidor])
     Admin([Administrador General])
+    WhatsApp[WhatsApp]
 
-    subgraph Catalogo[Catálogo público]
-        C1(Consultar catálogo)
-        C2(Gestionar carrito)
-        C3(Checkout por WhatsApp)
+    Vendedor -.->|es un| UsuarioInterno
+    Bodega -.->|es un| UsuarioInterno
+    Logistica -.->|es un| UsuarioInterno
+    Repartidor -.->|es un| UsuarioInterno
+    Admin -.->|es un| UsuarioInterno
+
+    subgraph Sistema["Sistema Etherware"]
+        subgraph Catalogo["Catálogo público"]
+            CAT01([CU-CAT-01<br/>Realizar pedido por<br/>catálogo público])
+            CAT02([CU-CAT-02<br/>Enviar pedido<br/>por WhatsApp])
+            CAT03([CU-CAT-03<br/>Consultar estado<br/>del pedido])
+        end
+
+        subgraph Inventario["M1 Inventario"]
+            INV01([CU-INV-01<br/>Registrar movimiento<br/>de inventario])
+            INV02([CU-INV-02<br/>Consultar existencias<br/>y alertas])
+            INV03([CU-INV-03<br/>Exportar reporte<br/>de inventario])
+        end
+
+        subgraph Pedidos["M2 Pedidos y Entregas"]
+            PED01([CU-PED-01<br/>Registrar pedido])
+            PED02([CU-PED-02<br/>Validar comprobante<br/>de pago])
+            LOG01([CU-LOG-01<br/>Coordinar entrega])
+            REP01([CU-REP-01<br/>Entregar pedido<br/>asignado])
+            REP02([CU-REP-02<br/>Registrar novedad<br/>de entrega])
+        end
+
+        subgraph CRM["M3 CRM/Leads"]
+            CRM01([CU-CRM-01<br/>Gestionar cliente<br/>potencial])
+            CRM02([CU-CRM-02<br/>Contactar cliente<br/>potencial por WhatsApp])
+        end
+
+        subgraph Usuarios["Usuarios y roles"]
+            USR01([CU-USR-01<br/>Iniciar sesión])
+            USR02([CU-USR-02<br/>Administrar usuarios<br/>y roles])
+        end
+
+        subgraph Dashboard["Dashboard"]
+            DASH01([CU-DASH-01<br/>Consultar dashboard])
+        end
     end
 
-    subgraph Inventario[M1 Inventario]
-        I1(Registrar movimiento)
-        I2(Consultar stock)
-        I3(Revisar alertas)
-        I4(Generar reporte)
-    end
+    Cliente --- CAT01
+    Cliente --- CAT02
+    Cliente --- CAT03
+    CAT01 -.->|«include»| CAT02
+    WhatsApp --- CAT02
 
-    subgraph Pedidos[M2 Pedidos y Entregas]
-        E1(Registrar pedido)
-        E2(Validar pago)
-        E3(Asignar repartidor)
-        E4(Planificar ruta)
-        E5(Actualizar entrega)
-        E6(Confirmar entrega)
-    end
+    Bodega --- INV01
+    Bodega --- INV02
+    Admin --- INV02
+    Admin --- INV03
+    INV03 -.->|«extend»| INV02
 
-    subgraph CRM[M3 CRM/Leads]
-        L1(Registrar lead)
-        L2(Segmentar lead)
-        L3(Contactar lead)
-    end
+    Vendedor --- PED01
+    Logistica --- PED01
+    Vendedor --- PED02
+    Admin --- PED02
+    Logistica --- LOG01
+    Repartidor --- REP01
+    Repartidor --- REP02
+    REP02 -.->|«extend»| REP01
 
-    subgraph Seguridad[Usuarios y dashboard]
-        U1(Iniciar sesión)
-        U2(Administrar usuarios)
-        D1(Consultar dashboard)
-    end
+    Vendedor --- CRM01
+    Vendedor --- CRM02
+    Admin --- CRM01
+    CRM02 -.->|«extend»| CRM01
 
-    Cliente --> C1
-    Cliente --> C2
-    Cliente --> C3
-    Vendedor --> E1
-    Vendedor --> E2
-    Vendedor --> L1
-    Vendedor --> L2
-    Vendedor --> L3
-    Bodega --> I1
-    Bodega --> I2
-    Bodega --> I3
-    Bodega --> I4
-    Logistica --> E3
-    Logistica --> E4
-    Repartidor --> E5
-    Repartidor --> E6
-    Admin --> U1
-    Admin --> U2
-    Admin --> D1
-    Admin --> I2
-    Admin --> I4
+    UsuarioInterno --- USR01
+    Admin --- USR02
+
+    Admin --- DASH01
+
+    classDef actor fill:#E8F1FB,stroke:#2F5597,color:#1F2937;
+    classDef uc fill:#FFFFFF,stroke:#374151,color:#111827;
+    class Cliente,UsuarioInterno,Vendedor,Bodega,Logistica,Repartidor,Admin,WhatsApp actor;
+    class CAT01,CAT02,CAT03,INV01,INV02,INV03,PED01,PED02,LOG01,REP01,REP02,CRM01,CRM02,USR01,USR02,DASH01 uc;

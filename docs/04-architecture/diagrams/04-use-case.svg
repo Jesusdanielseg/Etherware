@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1420" viewBox="0 0 1920 1420">
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#4B5563" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .uc-id { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #6B7280; letter-spacing: .2px; }
+      .uc-name { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #111827; }
+      .panel-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #374151; }
+      .actor-name { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #111827; }
+      .actor-sub { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10px; fill: #6B7280; }
+      .rel-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #374151; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round; }
+      .legend-text { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; fill: #374151; }
+      .legend-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #111827; }
+      .assoc { fill: none; stroke: #7C8798; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .9; }
+      .relation { fill: none; stroke: #4B5563; stroke-width: 1.4; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="1420" fill="#FFFFFF"/>
+
+  <!-- Sistema -->
+  <rect x="250" y="150" width="1420" height="1100" rx="14" fill="#FCFCFD" stroke="#374151" stroke-width="1.6"/>
+  <text x="268" y="174" class="panel-title">Sistema Etherware</text>
+
+  <rect x="280" y="185" width="380" height="415" rx="10" fill="#FFF4F6" stroke="#E8C0C7" stroke-width="1.4"/>
+  <text x="296" y="213" class="panel-title">Catálogo público</text>
+  <rect x="700" y="185" width="410" height="415" rx="10" fill="#F4F8FF" stroke="#C5D6EE" stroke-width="1.4"/>
+  <text x="716" y="213" class="panel-title">Usuarios y dashboard</text>
+  <rect x="1150" y="185" width="490" height="415" rx="10" fill="#F3FAF3" stroke="#BFDCC0" stroke-width="1.4"/>
+  <text x="1166" y="213" class="panel-title">M1 Inventario</text>
+  <rect x="280" y="635" width="810" height="585" rx="10" fill="#F6F4FF" stroke="#CDC6E8" stroke-width="1.4"/>
+  <text x="296" y="663" class="panel-title">M2 Pedidos y Entregas</text>
+  <rect x="1130" y="635" width="510" height="585" rx="10" fill="#FFF9EE" stroke="#E6D3A9" stroke-width="1.4"/>
+  <text x="1146" y="663" class="panel-title">M3 CRM/Leads</text>
+
+  <!-- Asociaciones -->
+  <line x1="145" y1="385" x2="310" y2="290" class="assoc"/>
+  <line x1="145" y1="385" x2="310" y2="415" class="assoc"/>
+  <line x1="145" y1="385" x2="310" y2="535" class="assoc"/>
+  <line x1="195" y1="685" x2="310" y2="415" class="assoc"/>
+  <line x1="145" y1="950" x2="290" y2="755" class="assoc"/>
+  <line x1="145" y1="950" x2="290" y2="1060" class="assoc"/>
+  <line x1="145" y1="1135" x2="290" y2="755" class="assoc"/>
+  <line x1="145" y1="1135" x2="290" y2="890" class="assoc"/>
+  <line x1="1785" y1="425" x2="1585" y2="415" class="assoc"/>
+  <line x1="1785" y1="435" x2="1585" y2="535" class="assoc"/>
+  <path d="M 145 1145 H 265 V 1235 H 1110 V 815 H 1180" class="assoc"/>
+  <path d="M 145 1140 H 270 V 1240 H 1385 V 1077" class="assoc"/>
+  <path d="M 1785 425 H 1655 V 170 H 1130 V 415 H 1080" class="assoc"/>
+  <path d="M 1785 430 H 1655 V 170 H 1130 V 535 H 1080" class="assoc"/>
+  <path d="M 1785 440 H 1655 V 815 H 1590" class="assoc"/>
+  <path d="M 1785 445 H 1655 V 170 H 1130 V 617 H 1110 V 890 H 680" class="assoc"/>
+  <path d="M 1413 58 H 1655 V 415 H 1585" class="assoc"/>
+  <path d="M 905 102 V 252" class="assoc"/>
+  <path d="M 1395 102 V 252" class="assoc"/>
+  <path d="M 1105 1292 L 1070 800" class="assoc"/>
+  <path d="M 1092 1317 L 1070 1050" class="assoc"/>
+
+  <!-- Casos de uso -->
+  <ellipse cx="470" cy="290" rx="160" ry="40" fill="#FFFFFF" stroke="#C85666" stroke-width="1.5"/>
+  <text x="470" y="275" text-anchor="middle" class="uc-id">CU-CAT-01</text>
+  <text x="470" y="291" text-anchor="middle" class="uc-name">Realizar pedido por</text>
+  <text x="470" y="306" text-anchor="middle" class="uc-name">catálogo público</text>
+  <ellipse cx="470" cy="415" rx="160" ry="38" fill="#FFFFFF" stroke="#C85666" stroke-width="1.5"/>
+  <text x="470" y="411" text-anchor="middle" class="uc-id">CU-CAT-02</text>
+  <text x="470" y="427" text-anchor="middle" class="uc-name">Enviar pedido por WhatsApp</text>
+  <ellipse cx="470" cy="535" rx="160" ry="38" fill="#FFFFFF" stroke="#C85666" stroke-width="1.5"/>
+  <text x="470" y="531" text-anchor="middle" class="uc-id">CU-CAT-03</text>
+  <text x="470" y="547" text-anchor="middle" class="uc-name">Consultar estado del pedido</text>
+  <ellipse cx="905" cy="290" rx="175" ry="38" fill="#FFFFFF" stroke="#587FA8" stroke-width="1.5"/>
+  <text x="905" y="286" text-anchor="middle" class="uc-id">CU-USR-01</text>
+  <text x="905" y="302" text-anchor="middle" class="uc-name">Iniciar sesión</text>
+  <ellipse cx="905" cy="415" rx="175" ry="38" fill="#FFFFFF" stroke="#587FA8" stroke-width="1.5"/>
+  <text x="905" y="411" text-anchor="middle" class="uc-id">CU-USR-02</text>
+  <text x="905" y="427" text-anchor="middle" class="uc-name">Administrar usuarios y roles</text>
+  <ellipse cx="905" cy="535" rx="175" ry="38" fill="#FFFFFF" stroke="#587FA8" stroke-width="1.5"/>
+  <text x="905" y="531" text-anchor="middle" class="uc-id">CU-DASH-01</text>
+  <text x="905" y="547" text-anchor="middle" class="uc-name">Consultar dashboard</text>
+  <ellipse cx="1395" cy="290" rx="190" ry="38" fill="#FFFFFF" stroke="#4E8254" stroke-width="1.5"/>
+  <text x="1395" y="286" text-anchor="middle" class="uc-id">CU-INV-01</text>
+  <text x="1395" y="302" text-anchor="middle" class="uc-name">Registrar movimiento de inventario</text>
+  <ellipse cx="1395" cy="415" rx="190" ry="38" fill="#FFFFFF" stroke="#4E8254" stroke-width="1.5"/>
+  <text x="1395" y="411" text-anchor="middle" class="uc-id">CU-INV-02</text>
+  <text x="1395" y="427" text-anchor="middle" class="uc-name">Consultar existencias y alertas</text>
+  <ellipse cx="1395" cy="535" rx="190" ry="38" fill="#FFFFFF" stroke="#4E8254" stroke-width="1.5"/>
+  <text x="1395" y="531" text-anchor="middle" class="uc-id">CU-INV-03</text>
+  <text x="1395" y="547" text-anchor="middle" class="uc-name">Exportar reporte de inventario</text>
+  <ellipse cx="485" cy="755" rx="195" ry="40" fill="#FFFFFF" stroke="#6B5FA8" stroke-width="1.5"/>
+  <text x="485" y="751" text-anchor="middle" class="uc-id">CU-PED-01</text>
+  <text x="485" y="767" text-anchor="middle" class="uc-name">Registrar pedido</text>
+  <ellipse cx="485" cy="890" rx="195" ry="40" fill="#FFFFFF" stroke="#6B5FA8" stroke-width="1.5"/>
+  <text x="485" y="886" text-anchor="middle" class="uc-id">CU-PED-02</text>
+  <text x="485" y="902" text-anchor="middle" class="uc-name">Validar comprobante de pago</text>
+  <ellipse cx="485" cy="1060" rx="195" ry="40" fill="#FFFFFF" stroke="#6B5FA8" stroke-width="1.5"/>
+  <text x="485" y="1056" text-anchor="middle" class="uc-id">CU-LOG-01</text>
+  <text x="485" y="1072" text-anchor="middle" class="uc-name">Coordinar entrega</text>
+  <ellipse cx="895" cy="800" rx="175" ry="40" fill="#FFFFFF" stroke="#6B5FA8" stroke-width="1.5"/>
+  <text x="895" y="796" text-anchor="middle" class="uc-id">CU-REP-01</text>
+  <text x="895" y="812" text-anchor="middle" class="uc-name">Entregar pedido asignado</text>
+  <ellipse cx="895" cy="1050" rx="175" ry="40" fill="#FFFFFF" stroke="#6B5FA8" stroke-width="1.5"/>
+  <text x="895" y="1046" text-anchor="middle" class="uc-id">CU-REP-02</text>
+  <text x="895" y="1062" text-anchor="middle" class="uc-name">Registrar novedad de entrega</text>
+  <ellipse cx="1385" cy="815" rx="205" ry="42" fill="#FFFFFF" stroke="#A37A2C" stroke-width="1.5"/>
+  <text x="1385" y="811" text-anchor="middle" class="uc-id">CU-CRM-01</text>
+  <text x="1385" y="827" text-anchor="middle" class="uc-name">Gestionar cliente potencial</text>
+  <ellipse cx="1385" cy="1035" rx="205" ry="42" fill="#FFFFFF" stroke="#A37A2C" stroke-width="1.5"/>
+  <text x="1385" y="1031" text-anchor="middle" class="uc-id">CU-CRM-02</text>
+  <text x="1385" y="1047" text-anchor="middle" class="uc-name">Contactar cliente potencial por WhatsApp</text>
+
+  <!-- Relaciones include y extend -->
+  <path d="M 470 330 L 470 377" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="480" y="359" class="rel-label">«include»</text>
+  <path d="M 1395 497 L 1395 453" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="1406" y="478" class="rel-label">«extend»</text>
+  <path d="M 1385 993 L 1385 857" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="1396" y="930" class="rel-label">«extend»</text>
+  <path d="M 895 1010 L 895 840" class="relation" marker-end="url(#open-arrow)"/>
+  <text x="906" y="930" class="rel-label">«extend»</text>
+
+  <!-- Actores -->
+  <g transform="translate(115,385)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="115" y="437" text-anchor="middle" class="actor-name">Cliente</text>
+  <g transform="translate(115,950)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="115" y="1002" text-anchor="middle" class="actor-name">Coordinador Logístico</text>
+  <g transform="translate(115,1135)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="115" y="1187" text-anchor="middle" class="actor-name">Vendedor</text>
+  <g transform="translate(1805,430)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="1805" y="482" text-anchor="middle" class="actor-name">Administrador General</text>
+  <g transform="translate(1395,60)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="1395" y="112" text-anchor="middle" class="actor-name">Encargado de Bodega</text>
+  <g transform="translate(905,60)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="905" y="112" text-anchor="middle" class="actor-name">Usuario interno</text>
+  <text x="905" y="126" text-anchor="middle" class="actor-sub">(5 roles internos)</text>
+  <g transform="translate(1110,1325)">
+    <circle cx="0" cy="-28" r="10" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+    <line x1="0" y1="-18" x2="0" y2="8" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-18" y1="-7" x2="18" y2="-7" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="-14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="14" y2="31" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="1110" y="1377" text-anchor="middle" class="actor-name">Repartidor</text>
+  <rect x="25" y="650" width="170" height="70" rx="9" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="110" y="672" text-anchor="middle" class="actor-sub">«sistema externo»</text>
+  <text x="110" y="691" text-anchor="middle" class="actor-name">WhatsApp</text>
+  <text x="110" y="707" text-anchor="middle" class="actor-sub">wa.me</text>
+
+  <g>
+    <rect x="24" y="1260" width="250" height="136" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+    <text x="38" y="1280" class="legend-title">Leyenda</text>
+    <line x1="38" y1="1297" x2="78" y2="1297" class="assoc"/>
+    <text x="88" y="1301" class="legend-text">Asociación</text>
+    <line x1="38" y1="1318" x2="78" y2="1318" class="relation" marker-end="url(#open-arrow)"/>
+    <text x="88" y="1322" class="legend-text">«include» / «extend»</text>
+    <text x="38" y="1345" class="legend-text">Los 5 roles internos especializan</text>
+    <text x="38" y="1360" class="legend-text">a Usuario interno (generalización).</text>
+    <text x="38" y="1380" class="legend-text">Cliente y WhatsApp son actores externos.</text>
+  </g>
+</svg>

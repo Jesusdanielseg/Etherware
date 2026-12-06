@@ -56,4 +56,4 @@ flowchart TD
 
 - Requisitos: RF-010, RF-011, RF-012.
 - Historias: US-CRM-01 a US-CRM-03.
-- Casos de uso: CU-CRM-01 a CU-CRM-03.
+- Casos de uso: CU-CRM-01 y CU-CRM-02.
