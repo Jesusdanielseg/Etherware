@@ -4,7 +4,7 @@
 
 Este documento especifica los casos de uso del sistema por **objetivos de negocio** y no por pantallas o por cada requisito. Cada caso incluye actores, precondiciones, flujo principal, flujos alternativos, reglas de negocio, postcondiciones y trazabilidad.
 
-La versión ampliada conserva los casos de uso originales del proyecto y los relaciona con los módulos M1 Inventario, M2 Pedidos y Entregas, M3 CRM/Leads y los componentes transversales de catálogo, usuarios/roles y dashboard.
+Los casos de uso relacionan las necesidades de los actores con los módulos M1 Inventario, M2 Pedidos y Entregas, M3 CRM/Leads y los componentes transversales de catálogo, usuarios/roles y dashboard.
 
 ## 2. Actores
 
@@ -27,8 +27,6 @@ Los cinco roles internos heredan del actor **Usuario interno**; por ello todos r
 
 - Imagen vectorial: [`04-use-case.svg`](./04-use-case.svg).
 - Fuente editable Mermaid: [`04-use-case.mmd`](./04-use-case.mmd).
-- Fuente Graphviz alternativa: [`04-use-case.dot`](./04-use-case.dot).
-- Archivos originales preservados: [`use-cases/casos-uso-etherware-original.yaml`](./use-cases/casos-uso-etherware-original.yaml), `.dot`, `.png` y `.svg`.
 
 ## 4. Catálogo de casos de uso
 
@@ -36,7 +34,7 @@ Los cinco roles internos heredan del actor **Usuario interno**; por ello todos r
 |---|---|---|---|---|---|
 | CU-CAT-01 | Transversal Catálogo | Realizar pedido por catálogo público | Cliente | RF-013, RF-014, RF-015 | US-CAT-01, US-CAT-02, US-CAT-03 |
 | CU-CAT-02 | Transversal Catálogo | Enviar pedido por WhatsApp | Cliente | RF-015 | US-CAT-03 |
-| CU-CAT-03 | Transversal Catálogo | Consultar estado del pedido | Cliente | Caso original; apoya RF-005 | US-CAT-03 |
+| CU-CAT-03 | Transversal Catálogo | Consultar estado del pedido | Cliente | RF-005 | US-CAT-03 |
 | CU-INV-01 | M1 Inventario | Registrar movimiento de inventario | Encargado de Bodega | RF-001, RF-002 | US-INV-01 |
 | CU-INV-02 | M1 Inventario | Consultar existencias y alertas | Encargado de Bodega / Administrador General | RF-002, RF-003 | US-INV-02, US-INV-03 |
 | CU-INV-03 | M1 Inventario | Exportar reporte de inventario | Administrador General | RF-004, RF-018 | US-INV-04 |
@@ -152,7 +150,7 @@ Los cinco roles internos heredan del actor **Usuario interno**; por ello todos r
 
 - **Módulo:** Transversal Catálogo.
 - **Actor principal:** Cliente.
-- **Requisitos:** caso original conservado; apoya RF-005.
+- **Requisitos:** RF-005; apoya el seguimiento del pedido.
 - **Historias:** US-CAT-03.
 
 **Objetivo:** permitir que el Cliente consulte el estado de un pedido sin iniciar sesión.
@@ -686,18 +684,7 @@ Los cinco roles internos heredan del actor **Usuario interno**; por ello todos r
 - **A2. Sin datos en el periodo:** se muestran indicadores en cero y una leyenda de ausencia de movimientos.
 - **A3. Usuario sin permiso:** el servidor deniega el acceso aunque la ruta se escriba directamente.
 
-## 7. Correspondencia con los casos originales
-
-| Caso original | Actores originales | Cobertura actual |
-|---|---|---|
-| Realizar pedido | Cliente | CU-CAT-01 y CU-CAT-02 |
-| Consultar estado del pedido | Cliente | CU-CAT-03 |
-| Gestionar inventario | Administrador | CU-INV-01, CU-INV-02 y CU-INV-03 |
-| Asignar ruta de entrega | Administrador | CU-LOG-01 |
-| Actualizar estado de entrega | Repartidor | CU-REP-01 |
-| Registrar novedad de entrega | Repartidor | CU-REP-02 |
-
-## 8. Trazabilidad
+## 7. Trazabilidad
 
 La relación entre requisitos funcionales, historias, casos de uso y verificaciones se detalla en [`docs/02-requirements/03-traceability-matrix.md`](../../02-requirements/03-traceability-matrix.md).
 

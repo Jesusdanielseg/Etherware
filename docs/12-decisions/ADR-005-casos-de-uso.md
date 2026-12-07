@@ -1,52 +1,50 @@
-# ADR-005: Importación y ampliación de los casos de uso
+# ADR-005: Definición y ampliación de los casos de uso
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-18
 - **Decisores:** Jesús Daniel Seguanes Arias
-- **Fuentes:** archivos base de casos de uso (YAML, DOT, PNG y SVG) fuera del repositorio; `docs/04-architecture/diagrams/`; `docs/02-requirements/requirements.csv`; `docs/02-requirements/user-stories/`; ADR-003
+- **Fuentes:** `docs/04-architecture/diagrams/`; `docs/02-requirements/requirements.csv`; `docs/02-requirements/user-stories/`; ADR-003
 
 ## Contexto
 
-El repositorio no contiene casos de uso ni un diagrama de casos de uso. Los archivos fuente existen fuera del repositorio y declaran el sistema «Sistema Etherware» con tres actores y seis casos de uso:
+La referencia inicial de casos de uso de Etherware era breve: describía tres actores (Cliente, Administrador y Repartidor) y seis casos de uso. No incluía CRM/Leads, autenticación/RBAC, catálogo público ni la totalidad de los roles definidos en ADR-003.
 
-| Actor | Casos de uso |
-|---|---|
-| Cliente | Consultar estado del pedido; Realizar pedido |
-| Administrador | Asignar ruta de entrega; Gestionar inventario |
-| Repartidor | Registrar novedad de entrega; Actualizar estado de entrega |
-
-El diagrama original no incluye CRM/Leads, autenticación/RBAC, catálogo público ni la totalidad de los roles definidos en ADR-003.
+Esa cobertura resultaba insuficiente para guiar el diseño de la interfaz, el modelado de datos y las pruebas de los tres módulos y sus componentes transversales.
 
 ## Decisión
 
-Incluir en la documentación los casos de uso necesarios para cubrir los tres módulos y sus transversales. En la actualización documental se realizará:
+Documentar en el repositorio una versión vigente, detallada y trazable de los casos de uso:
 
-1. Importar los archivos originales al repositorio en `docs/04-architecture/diagrams/use-cases/` (YAML, DOT, PNG y SVG) para conservar la fuente base.
-2. Crear los artefactos de casos de uso:
-   - `docs/04-architecture/diagrams/04-use-case.md`: actores, casos de uso, descripción breve y trazabilidad a RF/US.
-   - `docs/04-architecture/diagrams/04-use-case.mmd`: fuente Mermaid equivalente.
-   - `docs/04-architecture/diagrams/04-use-case.png`: exportación actualizada.
-3. Ampliar el diagrama base para cubrir los casos necesarios, sin inventar requisitos: cada caso debe trazarse a un RF/US existente o a los procesos documentados.
+1. Mantener `docs/04-architecture/diagrams/04-use-case.md` con actores, catálogo de casos de uso, especificaciones, reglas, flujos y trazabilidad.
+2. Usar `04-use-case.mmd` como fuente editable del diagrama en Mermaid.
+3. Publicar las vistas del diagrama en `04-use-case.png` y `04-use-case.svg`.
+4. Cubrir cada caso de uso con requisitos e historias existentes, sin inventar alcance:
+   - Catálogo: CU-CAT-01 a CU-CAT-03.
+   - Inventario: CU-INV-01 a CU-INV-03.
+   - Pedidos y entregas: CU-PED-01, CU-PED-02, CU-LOG-01, CU-REP-01 y CU-REP-02.
+   - CRM/Leads: CU-CRM-01 y CU-CRM-02.
+   - Usuarios y dashboard: CU-USR-01, CU-USR-02 y CU-DASH-01.
+5. Enlazar los casos de uso desde la documentación de arquitectura, los procesos y la matriz de trazabilidad.
 
-### Cobertura mínima propuesta, trazada a requisitos existentes
+La versión vigente reemplaza a la referencia inicial. No se mantienen copias duplicadas de diagramas antiguos en el repositorio; las fuentes editables y las vistas actuales son las que se conservan.
 
-| Actor | Casos de uso | Trazabilidad |
+### Cobertura por ámbito
+
+| Ámbito | Casos de uso | Requisitos |
 |---|---|---|
-| Cliente | Consultar catálogo; Gestionar carrito; Realizar pedido por WhatsApp; Consultar estado del pedido | RF-013, RF-014, RF-015; caso base |
-| Vendedor | Registrar pedido; Validar pago/comprobante; Gestionar leads; Contactar lead por WhatsApp | RF-005, RF-016, RF-010, RF-012 |
-| Encargado de Bodega | Consultar stock; Registrar movimiento; Configurar alerta de stock mínimo; Generar reporte PDF | RF-001, RF-002, RF-003, RF-004, RF-018 |
-| Coordinador Logístico | Asignar pedido a repartidor; Planificar/asignar ruta; Gestionar estado del pedido | RF-006, RF-007, RF-008 |
-| Repartidor | Actualizar estado de entrega; Registrar novedad de entrega | RF-009; casos base |
-| Administrador General | Gestionar usuarios y roles; Consultar dashboard; Supervisar módulos | RF-017, RF-019; transversales |
-
-4. Enlazar el diagrama desde la documentación de arquitectura y desde la matriz de trazabilidad.
+| Catálogo | CU-CAT-01 a CU-CAT-03 | RF-005, RF-013, RF-014, RF-015 |
+| Inventario | CU-INV-01 a CU-INV-03 | RF-001, RF-002, RF-003, RF-004, RF-018 |
+| Pedidos y entregas | CU-PED-01, CU-PED-02, CU-LOG-01, CU-REP-01, CU-REP-02 | RF-005, RF-006, RF-007, RF-008, RF-009, RF-016 |
+| CRM/Leads | CU-CRM-01, CU-CRM-02 | RF-010, RF-011, RF-012 |
+| Usuarios y dashboard | CU-USR-01, CU-USR-02, CU-DASH-01 | RF-017, RF-019, RNF-004 |
 
 ## Consecuencias
 
-- El repositorio dejará de estar incompleto respecto a los casos de uso.
-- Se conservarán los archivos originales como fuente base y una versión ampliada como versión del proyecto.
-- La documentación de arquitectura y las pruebas podrán referenciar casos de uso concretos por actor y módulo.
+- El repositorio cuenta con una especificación completa y vigente de los casos de uso.
+- Los requisitos, historias y casos de uso quedan relacionados mediante la matriz de trazabilidad.
+- Las decisiones de interfaz, datos y pruebas pueden referenciar casos de uso concretos por actor y módulo.
+- La documentación evita duplicar artefactos y mantiene una sola versión editable del diagrama.
 
 ## Preguntas abiertas
 
-- Confirmar si el diagrama ampliado debe reemplazar al original en la presentación principal o mostrarse como versión 2 junto a la original.
+Ninguna.
