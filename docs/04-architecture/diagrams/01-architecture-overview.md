@@ -19,7 +19,7 @@ La aplicación se ejecuta en Apache Tomcat 10.1 y se empaqueta como archivo WAR 
 | Control | Atender solicitudes, validar datos de entrada y decidir la vista o redirección | Jakarta Servlets |
 | Dominio y servicios | Reglas de negocio, cálculos y coordinación de operaciones | Clases Java |
 | Persistencia | Consultas, transacciones y mapeo de resultados | JDBC, DAO, SQL |
-| Datos | Almacenamiento relacional | MySQL/MariaDB (decisión pendiente en ADR-002) |
+| Datos | Almacenamiento relacional | MariaDB 11.8 (ADR-002) |
 | Servicios externos | Enlace de WhatsApp para pedidos y contacto | WhatsApp Web / `wa.me` |
 
 ## 3. Módulos
@@ -46,7 +46,7 @@ flowchart LR
     T --> S[Servlets / Controladores]
     S --> D[Servicios y reglas de negocio]
     D --> A[DAOs con JDBC]
-    A --> BD[(MySQL / MariaDB)]
+    A --> BD[(MariaDB 11.8)]
     S --> J[JSP y vistas HTML]
     J --> U
     S --> W[WhatsApp Web / wa.me]
@@ -101,3 +101,4 @@ La estructura exacta se ajustará al crear el proyecto Maven, manteniendo la sep
 - Requisitos y trazabilidad: `docs/02-requirements/`.
 - Procesos: `docs/03-processes/`.
 - Decisiones: `docs/12-decisions/`.
+- Base de datos: `docs/05-database/` y `database/README.md`.

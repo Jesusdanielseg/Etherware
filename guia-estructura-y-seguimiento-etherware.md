@@ -26,7 +26,7 @@ Los roles internos son Administrador General, Encargado de Bodega, Coordinador L
 | Persistencia | JDBC y SQL |
 | Web | Jakarta Servlets, JSP, HTML5, CSS3 y JavaScript |
 | Servidor | Apache Tomcat 10.1 |
-| Base de datos | MySQL/MariaDB; decisión pendiente en ADR-002 |
+| Base de datos | MariaDB 11.8 (ADR-002), base `etherware` |
 | Control de versiones | Git y GitHub |
 | IDE | Visual Studio Code con Extension Pack for Java |
 
@@ -37,9 +37,10 @@ El frontend existente se conserva como referencia visual y se integrará con la 
 ```text
 .
 ├── database/
-│   ├── sql/                 Scripts y consultas de base de datos
+│   ├── README.md            Instrucciones de aplicación del esquema
+│   ├── sql/                 Scripts SQL del esquema y consultas
 │   ├── migrations/          Cambios versionados del esquema
-│   └── seeds/               Datos iniciales de prueba
+│   └── seeds/               Datos iniciales (roles y catálogo)
 ├── docs/
 │   ├── 01-project/          Contexto, objetivos, stakeholders, roles y glosario
 │   ├── 02-requirements/     Requisitos, historias y trazabilidad
@@ -97,10 +98,10 @@ El frontend existente se conserva como referencia visual y se integrará con la 
 
 | Área | Estado |
 |---|---|
-| Documentación funcional | En unificación y revisión |
+| Documentación funcional | Unificada y actualizada |
 | Prototipo frontend | Existente como referencia visual |
 | Backend Java | Pendiente de implementación |
-| Base de datos | Esquema en revisión; decisión de motor pendiente |
+| Base de datos | Esquema definido y validado localmente (MariaDB 11.8) |
 | Pruebas | Por implementar junto con cada módulo |
 | Despliegue | Por definir en la fase técnica |
 

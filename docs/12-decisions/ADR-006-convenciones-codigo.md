@@ -33,7 +33,7 @@ El backend base utiliza JDBC, Servlets y JSP; el módulo con framework utiliza S
 ### 3. Módulo con Spring Boot
 
 - Un solo módulo acotado, separado del backend base.
-- Dependencias mínimas: `spring-boot-starter-web`, `spring-boot-starter-data-jpa`, validación si el caso lo requiere y driver MySQL/MariaDB.
+- Dependencias mínimas: `spring-boot-starter-web`, `spring-boot-starter-data-jpa`, validación si el caso lo requiere y driver JDBC de MariaDB.
 - Estructura sencilla: entidad(es), repositorio(s) de Spring Data, servicio solo si hay lógica real, controlador y vistas o respuestas JSON según el alcance.
 - Uso de JPA/Hibernate permitido solo en este módulo, con entidades explícitas y consultas comprensibles.
 - Configuración en `application.properties` con variables de entorno para credenciales; sin perfiles innecesarios.

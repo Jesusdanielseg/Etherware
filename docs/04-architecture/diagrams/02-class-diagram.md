@@ -9,6 +9,7 @@
 - El pago se valida manualmente y se registra en `Pago`.
 - Una entrega puede tener una ruta y un repartidor asignado.
 - El modelo se implementará con JDBC y SQL; el diagrama no implica el uso de un ORM.
+- El esquema físico correspondiente está en `docs/05-database/diagrams/01-er-model.md` y `docs/05-database/02-data-dictionary.csv`.
 
 ## 2. Diagrama
 
@@ -37,6 +38,7 @@ classDiagram
         +String telefono
         +String direccion
         +String email
+        +Date fechaCreacion
     }
 
     class Producto {
@@ -83,8 +85,11 @@ classDiagram
         +String estadoEntrega
         +Decimal total
         +String enlaceWhatsApp
+        +String direccionEntrega
+        +int idLead
         +int idCliente
         +int idUsuario
+        +int idUsuarioActualizacion
         +calcularTotal()
         +cambiarEstado()
     }
@@ -101,10 +106,14 @@ classDiagram
     class Pago {
         +int idPago
         +Decimal monto
+        +String metodo
+        +String referenciaComprobante
         +String estado
+        +String observacion
+        +Date fechaRegistro
         +Date fechaValidacion
         +int idPedido
-        +int idUsuario
+        +int idUsuarioValida
         +validar()
     }
 
@@ -113,14 +122,18 @@ classDiagram
         +String nombre
         +Date fecha
         +int idUsuario
+        +Date fechaCreacion
         +agregarPedido()
     }
 
     class Entrega {
         +int idEntrega
         +Date fechaAsignacion
+        +Date fechaSalida
         +String estado
+        +int ordenVisita
         +String nombreRecibe
+        +String notaConfirmacion
         +String novedad
         +Date fechaConfirmacion
         +int idPedido
@@ -140,6 +153,7 @@ classDiagram
         +String estado
         +Date ultimoContacto
         +int idUsuario
+        +int idUsuarioActualizacion
         +cambiarEstado()
     }
 
@@ -151,6 +165,7 @@ classDiagram
     Usuario "1" --> "*" Entrega : reparte
     Usuario "1" --> "*" Lead : atiende
     Cliente "1" --> "*" Pedido : realiza
+    Lead "0..1" --> "*" Pedido : origina
     Pedido "1" --> "*" DetallePedido : contiene
     Producto "1" --> "*" DetallePedido : incluido
     Pedido "1" --> "0..1" Pago : tiene
@@ -164,8 +179,11 @@ classDiagram
 
 - `Cliente` puede existir sin credenciales; el checkout público solo requiere sus datos de contacto.
 - `MovimientoInventario` referencia un producto o un insumo, nunca ambos en el mismo registro.
-- `Pago` y `Entrega` se separan del pedido para conservar el historial de validación y despacho.
-- Los estados se manejan como valores controlados por la aplicación y se validan en la base de datos.
+- `Pago` y `Entrega` se separan del pedido para conservar el historial de validación y despacho; hay como máximo un pago y una entrega por pedido.
+- `Pedido` guarda una instantánea de `direccionEntrega` y puede registrar el `idLead` que le dio origen; el cliente siempre está identificado en `idCliente`.
+- Los estados se almacenan en la base como códigos en mayúsculas sin tildes (`PENDIENTE`, `EN_PREPARACION`, `ENTREGADO`, `DEVOLUCION`, etc.) y se validan con restricciones `CHECK`.
+- `DetallePedido.subtotal` es una columna generada en la base de datos (`cantidad * precioUnitario`); la aplicación calcula `Pedido.total` a partir del detalle.
+- Los campos de auditoría y marcas de tiempo (`idUsuarioActualizacion`, `fechaCreacion`, `fechaActualizacion`) se persisten en las tablas correspondientes.
 - Los métodos mostrados son conceptuales; en el código se implementarán con nombres y firmas consistentes con las convenciones del proyecto.
 
 ## 4. Trazabilidad

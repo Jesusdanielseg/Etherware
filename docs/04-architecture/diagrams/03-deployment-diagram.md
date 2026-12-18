@@ -22,7 +22,7 @@ flowchart TB
     end
 
     subgraph Datos[Servidor de base de datos]
-        DB[(MySQL / MariaDB)]
+        DB[(MariaDB 11.8)]
     end
 
     WA[WhatsApp Web / wa.me]
@@ -50,13 +50,13 @@ flowchart TB
 - JDK 17.
 - Maven 3.9 o superior.
 - Apache Tomcat 10.1.
-- MySQL o MariaDB; la decisión se cerrará en ADR-002.
-- Driver JDBC compatible con el motor elegido.
+- MariaDB 11.8 (ADR-002).
+- Driver JDBC compatible con MariaDB 11.8.
 - Variables de entorno para la URL de conexión, usuario y contraseña.
 
 ## 5. Despliegue local
 
-1. Crear la base de datos y ejecutar el esquema aprobado.
+1. Crear la base `etherware` con `database/sql/00_database.sql`, aplicar `database/sql/01_schema.sql` y cargar `database/seeds/01_seed.sql` según `database/README.md`.
 2. Configurar las variables de entorno de conexión.
 3. Compilar el proyecto con Maven y generar el WAR.
 4. Copiar el WAR en el directorio de despliegue de Tomcat.

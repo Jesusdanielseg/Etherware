@@ -1,42 +1,106 @@
-Tabla,Columna,Tipo_Dato,Llave,Descripcion
-usuarios,id_usuarios,INT,PK,Identificador único del usuario / empleado
-usuarios,nombre,VARCHAR(100),NOT NULL,Nombre completo del usuario
-usuarios,email,VARCHAR(100),UNIQUE,Correo electrónico para inicio de sesión
-usuarios,contrasena_hash,VARCHAR(255),NOT NULL,Contraseña encriptada por seguridad
-usuarios,id_rol,VARCHAR(50),NOT NULL,Rol asignado (Admin / Vendedor / Repartidor / Cliente)
-,,,,
-productos,id_productos,INT,PK,Identificador único del producto o insumo
-productos,nombre,VARCHAR(100),UNIQUE,"Nombre del producto (Ej. Fresas, Vasos, Crema)"
-productos,stock_actual,INT,NOT NULL,Cantidad disponible en inventario en tiempo real
-productos,stock_minimo,INT,NOT NULL,Umbral mínimo para disparar alertas de escasez
-productos,precio_base,"DECIMAL(10,2)",NOT NULL,Precio base o de referencia del producto
-productos,imagen_url,VARCHAR(45),NULL,Ruta o enlace de la imagen del producto
-,,,,
-movimientos_inventario,id_movimiento,INT,PK,Registro de auditoría de entradas y salidas
-movimientos_inventario,id_producto,INT,FK,Referencia al producto modificado
-movimientos_inventario,id_usuario,INT,FK,Usuario responsable de realizar el movimiento
-movimientos_inventario,tipo_movimiento,VARCHAR(20),NOT NULL,Tipo de operación: Entrada / Salida
-movimientos_inventario,cantidad,INT,NOT NULL,Unidades que ingresaron o salieron del inventario
-movimientos_inventario,fecha,TIMESTAMP,NOT NULL,Fecha y hora exacta del registro del movimiento
-,,,,
-leads,id_leads,INT,PK,Identificador único del prospecto o cliente potencial (CRM)
-leads,id_usuario,INT,FK,Usuario / Vendedor responsable asignado al seguimiento del lead
-leads,nombre,VARCHAR(100),NOT NULL,Nombre completo del lead
-leads,telefono,VARCHAR(20),UNIQUE,Número de teléfono o WhatsApp sin duplicados
-leads,estado,VARCHAR(50),NOT NULL,Estado del prospecto: Nuevo / Contactado / Convertido
-leads,temperatura,VARCHAR(20),NOT NULL,Calificación del prospecto: Frío / Tibio / Caliente
-,,,,
-pedidos,id_pedido,INT,PK,Identificador principal del pedido generado
-pedidos,id_usuario,INT,FK,Usuario vinculado al pedido
-pedidos,id_lead,INT,FK,Referencia al lead o cliente que realizó la compra
-pedidos,estado_pago,VARCHAR(45),NOT NULL,Estado actual del pago de la orden
-pedidos,estado_entrega,VARCHAR(45),NOT NULL,Estado logístico: Pendiente / En camino / Entregada
-pedidos,enlace_whatsapp,VARCHAR(100),NOT NULL,Enlace de comunicación vía WhatsApp con el cliente
-pedidos,direccion_entrega,VARCHAR(100),NOT NULL,Dirección física de destino para el despacho
-pedidos,fecha_creacion,DATETIME,NOT NULL,Momento exacto en que se registró la venta o pedido
-,,,,
-detalle_pedidos,id_detalle,INT,PK,Línea individual del detalle de la orden
-detalle_pedidos,id_pedido,INT,FK,Referencia al pedido principal
-detalle_pedidos,id_producto,INT,FK,Producto específico incluido en el pedido
-detalle_pedidos,cantidad,INT,NOT NULL,Unidades vendidas de ese producto específico
-detalle_pedidos,precio_unitario,"DECIMAL(10,2)",NOT NULL,Precio congelado del producto al momento de la venta
+Tabla,Columna,Tipo_Dato,Llave,Nulabilidad,Default,Descripcion
+roles,id_rol,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del rol interno.
+roles,nombre,VARCHAR(50),UNIQUE,NOT NULL,—,"Nombre del rol. Semilla: Administrador General, Encargado de Bodega, Coordinador Logístico, Vendedor y Repartidor."
+roles,descripcion,VARCHAR(150),,NULL,NULL,Responsabilidad resumida del rol.
+usuarios,id_usuario,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del usuario interno.
+usuarios,id_rol,INT,FK,NOT NULL,—,Rol asignado al usuario; referencia a roles.
+usuarios,nombre,VARCHAR(100),,NOT NULL,—,Nombre completo del usuario interno.
+usuarios,email,VARCHAR(120),UNIQUE,NOT NULL,—,Correo electrónico de acceso; único.
+usuarios,contrasena_hash,VARCHAR(255),,NOT NULL,—,Hash seguro de la contraseña; nunca se almacena en texto plano.
+usuarios,activo,TINYINT(1),,NOT NULL,1,1 = habilitado; 0 = deshabilitado.
+usuarios,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+usuarios,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.
+clientes,id_cliente,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del cliente externo.
+clientes,nombre,VARCHAR(100),,NOT NULL,—,Nombre completo o razón social del cliente.
+clientes,telefono,VARCHAR(20),UNIQUE,NOT NULL,—,Teléfono de contacto; único.
+clientes,direccion,VARCHAR(255),,NOT NULL,—,Dirección principal del cliente.
+clientes,email,VARCHAR(120),,NULL,NULL,Correo electrónico del cliente; opcional.
+clientes,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+clientes,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.
+productos,id_producto,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del producto vendible.
+productos,nombre,VARCHAR(100),UNIQUE,NOT NULL,—,Nombre del producto; único.
+productos,categoria,VARCHAR(50),,NOT NULL,—,Categoría del catálogo (por ejemplo Postres o Repostería).
+productos,unidad,VARCHAR(20),,NOT NULL,'Unidad',Unidad de venta o presentación (por ejemplo Unidad o Porción).
+productos,stock_actual,INT,,NOT NULL,0,Existencias disponibles; entero no negativo.
+productos,stock_minimo,INT,,NOT NULL,5,Umbral mínimo para generar una alerta de reposición; entero no negativo.
+productos,precio,"DECIMAL(10,2)",,NOT NULL,0.00,"Precio de venta en pesos; DECIMAL(10,2) no negativo."
+productos,imagen_url,VARCHAR(255),,NULL,NULL,"URL de la imagen del producto; opcional, hasta 255 caracteres."
+productos,activo,TINYINT(1),,NOT NULL,1,1 = visible para la venta; 0 = inactivo.
+productos,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+productos,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.
+insumos,id_insumo,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del insumo.
+insumos,nombre,VARCHAR(100),UNIQUE,NOT NULL,—,Nombre del insumo; único.
+insumos,categoria,VARCHAR(50),,NOT NULL,—,"Categoría del insumo (por ejemplo Frutas, Lácteos o Empaques)."
+insumos,unidad,VARCHAR(20),,NOT NULL,'Unidad',Unidad de medida del insumo (por ejemplo Kilogramo o Litro).
+insumos,stock_actual,INT,,NOT NULL,0,Existencias disponibles; entero no negativo.
+insumos,stock_minimo,INT,,NOT NULL,5,Umbral mínimo para generar una alerta de reposición; entero no negativo.
+insumos,costo_unitario,"DECIMAL(10,2)",,NOT NULL,0.00,"Costo unitario de referencia; DECIMAL(10,2) no negativo."
+insumos,activo,TINYINT(1),,NOT NULL,1,1 = insumo habilitado; 0 = inactivo.
+insumos,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+insumos,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.
+movimientos_inventario,id_movimiento,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del movimiento de inventario.
+movimientos_inventario,id_producto,INT,FK,NULL,NULL,Producto afectado. Debe ser el único ítem presente cuando el movimiento es de producto.
+movimientos_inventario,id_insumo,INT,FK,NULL,NULL,Insumo afectado. Debe ser el único ítem presente cuando el movimiento es de insumo.
+movimientos_inventario,id_usuario,INT,FK,NOT NULL,—,Usuario que registra el movimiento.
+movimientos_inventario,tipo_movimiento,VARCHAR(15),,NOT NULL,—,"Valores permitidos: ENTRADA, SALIDA o DEVOLUCION."
+movimientos_inventario,cantidad,INT,,NOT NULL,—,Cantidad del movimiento; entero mayor que cero.
+movimientos_inventario,nota,VARCHAR(255),,NULL,NULL,Observación opcional del movimiento.
+movimientos_inventario,fecha,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora en que se registra el movimiento.
+leads,id_lead,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del lead (prospecto).
+leads,id_usuario,INT,FK,NOT NULL,—,Vendedor responsable del seguimiento.
+leads,nombre,VARCHAR(100),,NOT NULL,—,Nombre del prospecto.
+leads,telefono,VARCHAR(20),UNIQUE,NOT NULL,—,Teléfono del prospecto; único.
+leads,origen,VARCHAR(30),,NOT NULL,—,"Canal por el que llegó el prospecto (por ejemplo Instagram, Referido o Catálogo)."
+leads,zona,VARCHAR(10),,NULL,NULL,"Zona geográfica: NORTE, CENTRO, SUR o NULL."
+leads,temperatura,VARCHAR(10),,NULL,NULL,"Prioridad comercial: FRIO, TIBIO, CALIENTE o NULL."
+leads,estado,VARCHAR(15),,NOT NULL,'NUEVO',"Valores permitidos: NUEVO, CONTACTADO, CONVERTIDO o DESCARTADO."
+leads,ultimo_contacto,DATETIME,,NULL,NULL,Fecha y hora del último contacto; opcional.
+leads,id_usuario_actualizacion,INT,FK,NULL,NULL,Usuario que realizó la última modificación; opcional.
+leads,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+leads,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.
+pedidos,id_pedido,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del pedido.
+pedidos,id_cliente,INT,FK,NOT NULL,—,Cliente que realiza el pedido.
+pedidos,id_lead,INT,FK,NULL,NULL,Lead de origen cuando el pedido se asocia a un prospecto; opcional.
+pedidos,id_usuario,INT,FK,NOT NULL,—,Usuario interno que registra el pedido.
+pedidos,estado_pago,VARCHAR(15),,NOT NULL,'PENDIENTE',"Valores permitidos: PENDIENTE, VALIDADO o RECHAZADO."
+pedidos,estado_entrega,VARCHAR(20),,NOT NULL,'PENDIENTE',"Valores permitidos: PENDIENTE, EN_PREPARACION, ASIGNADA, EN_CAMINO, ENTREGADO, FALLIDO, REPROGRAMADO o CANCELADO."
+pedidos,total,"DECIMAL(12,2)",,NOT NULL,0.00,"Suma de los subtotales del detalle; DECIMAL(12,2) no negativo."
+pedidos,enlace_whatsapp,VARCHAR(500),,NULL,NULL,"Enlace de WhatsApp del checkout o registro; opcional, hasta 500 caracteres."
+pedidos,direccion_entrega,VARCHAR(255),,NOT NULL,—,Dirección de entrega tomada del cliente o capturada para el pedido.
+pedidos,id_usuario_actualizacion,INT,FK,NULL,NULL,Usuario que realizó la última modificación; opcional.
+pedidos,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+pedidos,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.
+detalle_pedidos,id_detalle,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador de la línea del pedido.
+detalle_pedidos,id_pedido,INT,FK,NOT NULL,—,"Pedido al que pertenece la línea; forma parte de la clave única (id_pedido, id_producto)."
+detalle_pedidos,id_producto,INT,FK,NOT NULL,—,"Producto incluido en la línea; forma parte de la clave única (id_pedido, id_producto)."
+detalle_pedidos,cantidad,INT,,NOT NULL,—,Cantidad solicitada; entero mayor que cero.
+detalle_pedidos,precio_unitario,"DECIMAL(10,2)",,NOT NULL,—,"Precio del producto congelado al momento del pedido; DECIMAL(10,2) no negativo."
+detalle_pedidos,subtotal,"DECIMAL(12,2)",,NULL,—,Columna generada almacenada: cantidad * precio_unitario.
+pagos,id_pago,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador del registro de pago.
+pagos,id_pedido,INT,FK / UNIQUE,NOT NULL,—,Pedido asociado; único por pedido.
+pagos,monto,"DECIMAL(12,2)",,NOT NULL,—,"Monto del pago; DECIMAL(12,2) no negativo."
+pagos,metodo,VARCHAR(30),,NOT NULL,—,"Medio de pago (por ejemplo Transferencia, Nequi o Efectivo)."
+pagos,referencia_comprobante,VARCHAR(100),,NULL,NULL,Referencia del comprobante reportado por el cliente; opcional.
+pagos,estado,VARCHAR(15),,NOT NULL,'PENDIENTE',"Valores permitidos: PENDIENTE, VALIDADO o RECHAZADO."
+pagos,observacion,VARCHAR(255),,NULL,NULL,Nota de validación o motivo de rechazo; obligatoria si el estado es RECHAZADO.
+pagos,id_usuario_valida,INT,FK,NULL,NULL,Usuario que valida o rechaza el pago; obligatorio si el estado no es PENDIENTE.
+pagos,fecha_registro,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de registro del pago.
+pagos,fecha_validacion,DATETIME,,NULL,NULL,Fecha y hora de la validación o rechazo; obligatoria si el estado no es PENDIENTE.
+rutas,id_ruta,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador de la ruta de entrega.
+rutas,id_usuario,INT,FK,NOT NULL,—,Coordinador logístico que planifica la ruta.
+rutas,nombre,VARCHAR(100),,NOT NULL,—,Nombre o descripción corta de la ruta.
+rutas,fecha,DATE,,NOT NULL,—,Fecha de despacho de la ruta.
+rutas,fecha_creacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de creación del registro.
+entregas,id_entrega,INT,PK,NOT NULL,AUTO_INCREMENT,Identificador de la entrega.
+entregas,id_pedido,INT,FK / UNIQUE,NOT NULL,—,Pedido asociado; único por pedido.
+entregas,id_repartidor,INT,FK,NOT NULL,—,Usuario con rol Repartidor asignado a la entrega.
+entregas,id_ruta,INT,FK,NULL,NULL,Ruta en la que está programada la entrega; opcional.
+entregas,orden_visita,INT,,NULL,NULL,Orden de visita dentro de la ruta; entero mayor que cero o NULL. Único junto con id_ruta.
+entregas,estado,VARCHAR(15),,NOT NULL,'ASIGNADA',"Valores permitidos: ASIGNADA, EN_CAMINO, ENTREGADO, FALLIDO o REPROGRAMADO."
+entregas,fecha_asignacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP,Fecha y hora de asignación del repartidor.
+entregas,fecha_salida,DATETIME,,NULL,NULL,Fecha y hora de inicio del desplazamiento; opcional.
+entregas,fecha_confirmacion,DATETIME,,NULL,NULL,Fecha y hora de confirmación de la entrega; obligatoria si el estado es ENTREGADO.
+entregas,nombre_recibe,VARCHAR(100),,NULL,NULL,Nombre de quien recibe el pedido; obligatorio si el estado es ENTREGADO.
+entregas,nota_confirmacion,VARCHAR(255),,NULL,NULL,Observación de la confirmación de entrega; opcional.
+entregas,novedad,VARCHAR(255),,NULL,NULL,Motivo de fallo o reprogramación; obligatorio si el estado es FALLIDO o REPROGRAMADO.
+entregas,fecha_actualizacion,DATETIME,,NOT NULL,CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,Fecha y hora de la última modificación.

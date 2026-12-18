@@ -19,7 +19,7 @@ El portal privado atiende a cinco roles internos: Administrador General, Encarga
 - JDBC para el acceso a datos y Jakarta Servlets/JSP para la capa web.
 - Apache Tomcat 10.1.
 - HTML5, CSS3 y JavaScript para la interfaz.
-- MySQL/MariaDB como motor relacional; la decisión definitiva se registra en `docs/12-decisions/ADR-002-motor-base-datos.md`.
+- MariaDB 11.8 como motor relacional (ADR-002), con esquema en `database/sql/01_schema.sql` y semillas en `database/seeds/01_seed.sql`.
 - Git y GitHub para el control de versiones.
 
 ## Estructura del repositorio
@@ -38,4 +38,4 @@ El prototipo frontend se encuentra en `src/frontend/`. Se puede abrir `src/front
 
 ## Estado
 
-La documentación funcional está en proceso de unificación. El prototipo frontend existe como referencia visual; el backend Java y la base de datos se construirán en las siguientes fases del proyecto.
+La documentación funcional y técnica está unificada. El prototipo frontend existe como referencia visual; el esquema de base de datos está definido y validado localmente, y el backend Java se implementará en las siguientes fases.

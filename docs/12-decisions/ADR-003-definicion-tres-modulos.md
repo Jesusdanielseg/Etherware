@@ -57,4 +57,4 @@ Actor externo del portal público:
 
 ## Preguntas abiertas
 
-- Ninguna sobre el alcance de los tres módulos; el detalle de tablas y campos se definirá en la fase de base de datos.
+- Ninguna sobre el alcance de los tres módulos; el detalle de tablas y campos se concretó en ADR-004.

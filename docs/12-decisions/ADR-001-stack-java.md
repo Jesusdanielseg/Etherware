@@ -20,8 +20,8 @@ Adoptar como stack oficial de Etherware:
 | Acceso a datos del backend base | JDBC plano (`Connection`, `PreparedStatement`, `ResultSet`, transacciones; sin ORM) |
 | Capa web del backend base | Jakarta Servlets, JSP/JSTL, HTML5, CSS3 y JavaScript Vanilla |
 | Contenedor del backend base | Apache Tomcat 10.1 |
-| Módulo con framework | Spring Boot mínimo con Java 17 y Maven; dependencias Web, Spring Data JPA/Hibernate, validación y driver MySQL/MariaDB |
-| Base de datos | Pendiente de decisión en ADR-002; compatibilidad prevista con MySQL/MariaDB |
+| Módulo con framework | Spring Boot mínimo con Java 17 y Maven; dependencias Web, Spring Data JPA/Hibernate, validación y driver JDBC de MariaDB |
+| Base de datos | MariaDB 11.8 (ADR-002), base `etherware`, InnoDB y `utf8mb4_unicode_ci` |
 | Front-end | Prototipo HTML/CSS/JS existente como base visual; sin aplicación React nativa en el alcance actual |
 | Control de versiones | Git y GitHub |
 | Entorno de desarrollo | Visual Studio Code con Extension Pack for Java |
@@ -33,7 +33,7 @@ Reglas derivadas:
 3. Las credenciales de base de datos no se escriben en código; se manejan por variables de entorno o configuración externa.
 4. El backend base no usa ORM ni Spring Boot; el módulo con Spring Boot es independiente y se implementa únicamente para aplicar el framework requerido, sin reescribir el CRUD JDBC/Servlet.
 5. En el módulo Spring Boot se usará una configuración mínima y legible: un módulo acotado, entidades JPA, repositorio, servicio/controlador simples, validaciones y comentarios. Se evitarán módulos de seguridad, nube, mensajería o microservicios.
-6. La base de datos y el esquema definitivo se resolverán en ADR-002 y ADR-004 antes de implementar los CRUD.
+6. La base de datos, el esquema y los artefactos de datos se resolvieron en ADR-002 y ADR-004; cualquier cambio posterior se registrará en un ADR.
 
 ## Consecuencias
 
@@ -45,5 +45,4 @@ Reglas derivadas:
 
 ## Preguntas abiertas
 
-- Confirmar el motor de base de datos en ADR-002 (recomendación: MariaDB 11.8 compatible con MySQL).
 - Definir el módulo concreto que se implementará con Spring Boot y la versión exacta de Spring Boot compatible con Java 17 (se fijará en el `pom.xml`).

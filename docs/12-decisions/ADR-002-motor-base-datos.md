@@ -1,48 +1,54 @@
 # ADR-002: Motor de base de datos para Etherware
 
-- **Estado:** Propuesto — pendiente de validación (recomendación: MariaDB 11.8)
+- **Estado:** Aceptado
 - **Fecha:** 2026-12-18
 - **Decisores:** Jesús Daniel Seguanes Arias
-- **Fuentes:** `docs/04-architecture/diagrams/01-architecture-overview.md`, `docs/05-database/02-data-dictionary.csv`, `database/sql/script.sql`, `docs/05-database/diagrams/03-er-model.mwb`, ADR-001
+- **Fuentes:** `docs/04-architecture/diagrams/01-architecture-overview.md`, `database/sql/00_database.sql`, `database/sql/01_schema.sql`, `database/seeds/01_seed.sql`, `docs/05-database/02-data-dictionary.csv`, `docs/05-database/diagrams/01-er-model.md`, ADR-001, ADR-004
 
 ## Contexto
 
-La decisión sobre persistencia quedó aplazada hasta la fase de base de datos. Lo que ya se sabe:
+La documentación inicial proponía SQLite para desarrollo y PostgreSQL para producción. Los artefactos previos de base de datos se habían generado con MySQL Workbench usando el esquema `mydb`, mientras que el entorno local dispone de MariaDB 11.8.6 activo y no tiene PostgreSQL ni `psql` instalados.
 
-- La documentación anterior proponía SQLite para desarrollo y PostgreSQL para producción.
-- `database/sql/script.sql` y `docs/05-database/diagrams/03-er-model.mwb` fueron generados con MySQL Workbench y usan el esquema `mydb`.
-- El entorno local tiene MariaDB 11.8.6 activo; no hay PostgreSQL ni `psql` instalados.
-- El backend de ADR-001 exige acceso por JDBC en el backend base y por Spring Boot/JPA en el módulo con framework, lo que permite usar un motor relacional compatible con el driver JDBC.
-- El diccionario actual usa tipos compatibles con MySQL/MariaDB (`VARCHAR`, `DECIMAL`, `DATETIME`, `TIMESTAMP`).
+El backend definido en ADR-001 utiliza JDBC plano y un módulo aislado con Spring Boot/JPA, por lo que necesita un motor relacional con driver JDBC compatible. Además, la base de datos debe soportar el esquema reconciliado de ADR-004: restricciones `CHECK`, llaves foráneas, columnas generadas y transacciones.
 
 ## Decisión
 
-No se adopta todavía ningún motor de forma definitiva. La decisión se cerrará antes de escribir el DDL definitivo y de implementar los CRUD. La recomendación técnica es **MariaDB 11.8** por compatibilidad con MySQL, disponibilidad local y soporte JDBC.
+Se adopta **MariaDB 11.8** como motor relacional oficial de Etherware para desarrollo y producción.
 
-## Criterios para la decisión
+- La base de datos se denomina `etherware` (no se conserva `mydb`).
+- El motor de almacenamiento es InnoDB y la codificación es `utf8mb4` con colación `utf8mb4_unicode_ci`.
+- No se mantiene una variante SQLite ni PostgreSQL; las pruebas y la aplicación usan el mismo esquema MariaDB.
+- El DDL canónico se versiona en `database/sql/01_schema.sql`, la creación de la base en `database/sql/00_database.sql` y los datos iniciales en `database/seeds/01_seed.sql`.
+- Las credenciales de conexión se manejan por variables de entorno o configuración externa; no se escriben en el repositorio.
+- El driver JDBC compatible con MariaDB/MySQL se definirá en las dependencias Maven cuando inicie la implementación, sin cambiar de motor.
 
-1. El motor debe ser relacional y tener driver JDBC disponible.
-2. Debe permitir ejecutar el esquema corregido, semillas, restricciones y pruebas sin rehacer los artefactos existentes de base de datos.
-3. Debe mantener compatibilidad con el driver configurado en el backend Java y en el módulo Spring Boot.
-4. Las credenciales se manejarán por variables de entorno; no se versionarán secretos.
-5. El esquema del proyecto no conservará el nombre `mydb`; se usará un nombre coherente con Etherware.
-6. Cualquier cambio de motor implicará actualizar la documentación de arquitectura, despliegue, diccionario y diagramas.
+## Criterios de decisión
+
+1. El motor debe ser relacional y disponer de driver JDBC para Java 17.
+2. Debe permitir ejecutar el esquema corregido, las semillas, las restricciones y las pruebas de integridad sin adaptar el modelo a otro dialecto.
+3. Debe ser compatible con el backend JDBC/Servlet/JSP y con el módulo Spring Boot/JPA.
+4. Debe estar disponible en el entorno local para validar antes de escribir el código.
+5. Las credenciales deben permanecer fuera del control de versiones.
 
 ## Alternativas evaluadas
 
-1. **MariaDB 11.8 (recomendada):** ya está instalado y activo; es compatible con el script Workbench, con el driver de MySQL/MariaDB y con Spring Boot/MySQL.
-2. **MySQL:** compatible con el script y los materiales de formación, pero no está instalado en el entorno local.
-3. **SQLite:** simple para pruebas locales, pero no es el motor reflejado en el script ni en el `.mwb`.
-4. **PostgreSQL:** figuraba en la arquitectura previa, pero no está instalado.
+| Alternativa | Motivo de descarte |
+|---|---|
+| **MariaDB 11.8** | **Elegida:** está instalada y activa localmente, es compatible con SQL/JDBC y soporta las restricciones usadas. |
+| MySQL | Compatible, pero no está instalado en el entorno local y no aporta ventaja sobre MariaDB para el alcance. |
+| SQLite | Sencillo para pruebas, pero implica otro dialecto, otro driver y una validación distinta a la del motor oficial. |
+| PostgreSQL | Figuraba en la arquitectura previa, pero no está instalado y habría requerido reescribir y validar otro DDL. |
 
 ## Consecuencias
 
-- No se escribirá DDL definitivo, `schema.sql`, `seeds` ni migraciones hasta cerrar este ADR y ADR-004.
-- El backend Java, los CRUD y el módulo Spring Boot dependen de esta decisión y de la corrección del esquema.
-- El aplazamiento no bloquea la actualización documental, pero sí la fase de base de datos y la implementación.
+- La base `etherware` se crea desde el DDL canónico; no se trasladan datos del esquema antiguo.
+- El backend Java y el módulo Spring Boot usarán el mismo motor y el mismo esquema relacional.
+- El diccionario de datos, el ER, la arquitectura y el despliegue reflejan MariaDB 11.8.
+- La validación local se realizó con MariaDB 11.8.6: se cargaron las 12 tablas y las semillas, se ejecutó un flujo completo de pedido y se rechazaron más de 25 casos inválidos de llaves, tipos y restricciones `CHECK`.
+- El usuario administrador de MariaDB debe crear la base y otorgar privilegios al usuario de la aplicación; el usuario local `daniel` solo tiene permisos sobre su propia base y por eso la validación se ejecutó allí de forma temporal.
 
-## Preguntas abiertas
+## Preguntas resueltas
 
-- ¿Se adopta MariaDB 11.8 como motor oficial?
-- ¿Se conserva `mydb` o se renombra el esquema a uno propio de Etherware?
-- ¿Se mantiene una variante SQLite para pruebas o una única base MariaDB/MySQL?
+- **¿Se adopta MariaDB 11.8 como motor oficial?** Sí.
+- **¿Se conserva `mydb` o se renombra el esquema?** Se usa `etherware`.
+- **¿Se mantiene una variante SQLite para pruebas o una única base MariaDB?** Una única base MariaDB, sin variante SQLite.
