@@ -1,0 +1,273 @@
+/* Fresitas AA3 · ajustes para la aplicación web de página única */
+[hidden] { display: none !important; }
+
+.ew-app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.ew-app-shell > .ew-main,
+.ew-app-shell > .ew-main-publico { flex: 1; }
+
+.ew-carga-inicial {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    color: var(--texto-suave);
+}
+
+.ew-carga {
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+.ew-topbar { position: sticky; top: 0; z-index: 20; }
+
+.ew-nav-link.activo { font-weight: 700; }
+
+.ew-descripcion {
+    color: var(--texto-suave);
+    margin-bottom: 1.2rem;
+}
+
+.ew-pagina-cabecera {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.ew-pagina-cabecera p { margin: 0; color: var(--texto-suave); }
+
+.ew-badge-PENDIENTE { background: var(--ambar-clara); color: var(--ambar); }
+.ew-badge-VALIDADO,
+.ew-badge-ENTREGADO,
+.ew-badge-ASIGNADA,
+.ew-badge-ENTRADA,
+.ew-badge-CONVERTIDO { background: var(--hoja-clara); color: var(--hoja); }
+.ew-badge-RECHAZADO,
+.ew-badge-CANCELADO,
+.ew-badge-FALLIDO,
+.ew-badge-SALIDA,
+.ew-badge-DESCARTADO { background: var(--peligro-clara); color: var(--peligro); }
+.ew-badge-EN_PREPARACION,
+.ew-badge-EN_CAMINO,
+.ew-badge-DEVOLUCION,
+.ew-badge-NUEVO { background: var(--info-clara); color: var(--info); }
+.ew-badge-CONTACTADO,
+.ew-badge-REPROGRAMADO { background: #f1e7fa; color: #6b3b97; }
+
+.ew-subnav { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+
+.ew-card-tabla { padding: 0; overflow: hidden; }
+
+.ew-fila-item {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(115px, 1fr)) auto;
+    gap: .7rem;
+    align-items: end;
+    margin-bottom: .75rem;
+}
+
+.ew-fila-item .ew-field { margin: 0; }
+
+.ew-item-quitar {
+    align-self: end;
+    margin-bottom: .1rem;
+}
+
+.ew-items-cabecera {
+    display: none;
+    gap: .7rem;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    margin-bottom: .35rem;
+}
+
+.ew-acciones-tabla {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ew-acciones-tabla form { margin: 0; }
+
+.ew-acciones-tabla .ew-btn { white-space: nowrap; }
+
+.ew-panel-inline {
+    padding: 1.1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+}
+
+.ew-contacto-detalle {
+    margin-top: .6rem;
+    padding-top: .7rem;
+    border-top: 1px dashed var(--borde);
+}
+
+.ew-contacto-detalle summary {
+    cursor: pointer;
+    color: var(--fresa);
+    font-weight: 600;
+}
+
+.ew-contacto-detalle form { margin-top: .7rem; }
+
+.ew-lead-acciones {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .75rem;
+}
+
+.ew-login-wrap { flex: 1; }
+
+.ew-sin-permisos {
+    max-width: 620px;
+    margin: 2.5rem auto;
+    text-align: center;
+}
+
+.ew-detalle-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .8rem;
+    margin: 0;
+}
+
+.ew-detalle-lista div {
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-sm);
+    padding: .65rem .8rem;
+}
+
+.ew-detalle-lista dt {
+    font-size: .78rem;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    margin-bottom: .2rem;
+}
+
+.ew-detalle-lista dd { margin: 0; font-weight: 600; color: var(--tinta); }
+
+.ew-pedido-form-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.ew-aviso-caja {
+    background: var(--ambar-clara);
+    color: #70450a;
+    border: 1px solid #f1d39b;
+    padding: .75rem .9rem;
+    border-radius: var(--radio-sm);
+    font-size: .9rem;
+}
+
+.ew-tabla-mini { font-size: .88rem; }
+
+.ew-precio-resumen { text-align: right; font-weight: 600; }
+
+@media (max-width: 760px) {
+    .ew-pedido-form-grid { grid-template-columns: 1fr; }
+    .ew-fila-item { grid-template-columns: 1fr 120px; }
+    .ew-fila-item .ew-field:first-child { grid-column: 1 / -1; }
+    .ew-pagina-cabecera { align-items: flex-start; }
+    .ew-contacto-detalle[open] { width: 100%; }
+}
+
+/* Piezas compartidas por la SPA */
+.ew-marca-logo-img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    object-fit: contain;
+}
+.ew-marca-logo-img.ew-marca-logo-grande {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+}
+.ew-carrito-contador {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 .35rem;
+    margin-left: .25rem;
+    border-radius: 999px;
+    background: var(--fresa);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+}
+.ew-producto-celda {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-width: 190px;
+}
+.ew-producto-celda small { display: block; }
+.ew-miniatura {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: #fff1ed;
+}
+.ew-cantidad-inline { display: flex; align-items: center; gap: .4rem; }
+.ew-cantidad-inline input {
+    width: 78px;
+    padding: .4rem .5rem;
+    border: 1px solid #dfccc4;
+    border-radius: 8px;
+    font: inherit;
+}
+.ew-confirmacion-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1rem;
+}
+.ew-error-en-linea { margin: 2rem auto; max-width: 720px; }
+.ew-login-body .ew-app-shell { width: 100%; align-items: center; }
+.ew-login-body .ew-login-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(440px, 100%);
+}
+.ew-pedido-form-grid .ew-card > h2 { margin-bottom: .8rem; }
+.ew-pedido-form-grid .ew-card > .ew-field,
+.ew-pedido-form-grid .ew-card > .ew-grid-2 { margin-bottom: .9rem; }
+.ew-detalle-grid > .ew-card,
+.ew-dos-columnas > .ew-card { margin-bottom: 0; }
+.ew-dos-columnas { margin-bottom: 1.2rem; }
+.ew-filtros-inline { margin-bottom: .2rem; }
+.ew-card .ew-filtros-inline + .ew-table-wrap,
+.ew-card .ew-filtros-inline + p { margin-top: 1rem; }
+.ew-card > .ew-acciones:last-child { margin-top: .9rem; }
+.ew-entregas-grid .ew-vacio { grid-column: 1 / -1; margin-bottom: 0; }
+.ew-lead-grid .ew-vacio { grid-column: 1 / -1; margin-bottom: 0; }
+.ew-kpi-grid + .ew-dos-columnas > div > .ew-card { margin-bottom: 1.2rem; }
