@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+</main>
+<footer class="ew-footer">
+    <div class="ew-contenedor">
+        <span>Fresitas · Pedidos por WhatsApp con pago validado manualmente.</span>
+        <a class="ew-footer-link" href="${ctx}/login">Acceso interno</a>
+    </div>
+</footer>
+<script src="${ctx}/assets/js/app.js"></script>
+</body>
+</html>

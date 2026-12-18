@@ -1,0 +1,52 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="usr" value="${sessionScope.usuarioSesion}"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${tituloPagina}"/> | Fresitas - Gestión</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body class="ew-body ew-privado">
+<header class="ew-topbar">
+    <div class="ew-contenedor ew-topbar-inner">
+        <a class="ew-marca" href="${ctx}/catalogo">
+            <span class="ew-marca-logo" aria-hidden="true">F</span>
+            <span>Fresitas <small>Gestión</small></span>
+        </a>
+        <nav class="ew-nav" aria-label="Navegación principal">
+            <c:if test="${usr.idRol == 1}">
+                <a class="ew-nav-link ${seccionActiva == 'dashboard' ? 'activo' : ''}" href="${ctx}/dashboard">Dashboard</a>
+            </c:if>
+            <c:if test="${usr.idRol == 1 || usr.idRol == 2}">
+                <a class="ew-nav-link ${seccionActiva == 'inventario' ? 'activo' : ''}" href="${ctx}/inventario/productos">Inventario</a>
+            </c:if>
+            <c:if test="${usr.idRol == 1 || usr.idRol == 3 || usr.idRol == 4}">
+                <a class="ew-nav-link ${seccionActiva == 'pedidos' ? 'activo' : ''}" href="${ctx}/pedidos">Pedidos</a>
+            </c:if>
+            <c:if test="${usr.idRol == 1 || usr.idRol == 4}">
+                <a class="ew-nav-link ${seccionActiva == 'crm' ? 'activo' : ''}" href="${ctx}/crm">CRM / Leads</a>
+            </c:if>
+            <c:if test="${usr.idRol == 1}">
+                <a class="ew-nav-link ${seccionActiva == 'usuarios' ? 'activo' : ''}" href="${ctx}/usuarios">Usuarios</a>
+            </c:if>
+            <c:if test="${usr.idRol == 5}">
+                <a class="ew-nav-link ${seccionActiva == 'repartidor' ? 'activo' : ''}" href="${ctx}/repartidor/entregas">Mis entregas</a>
+            </c:if>
+        </nav>
+        <div class="ew-usuario">
+            <span class="ew-usuario-info">
+                <strong><c:out value="${usr.nombre}"/></strong>
+                <small><c:out value="${usr.nombreRol}"/></small>
+            </span>
+            <form method="post" action="${ctx}/logout" class="ew-logout-form">
+                <button class="ew-btn ew-btn-outline ew-btn-sm" type="submit">Salir</button>
+            </form>
+        </div>
+    </div>
+</header>
+<main class="ew-contenedor ew-main">
+    <%@ include file="/WEB-INF/views/comun/alertas.jspf" %>

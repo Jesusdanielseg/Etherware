@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+</main>
+<footer class="ew-footer">
+    <div class="ew-contenedor">
+        Fresitas · Gestión de inventario, pedidos, entregas y clientes
+    </div>
+</footer>
+<script src="${ctx}/assets/js/app.js"></script>
+</body>
+</html>

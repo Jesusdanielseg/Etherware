@@ -1,0 +1,35 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="usr" value="${sessionScope.usuarioSesion}"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${tituloPagina}"/> | Fresitas</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body class="ew-body ew-publico">
+<header class="ew-publico-header">
+    <div class="ew-contenedor ew-publico-header-inner">
+        <a class="ew-marca" href="${ctx}/catalogo">
+            <span class="ew-marca-logo" aria-hidden="true">F</span>
+            <span>Fresitas <small>Catálogo</small></span>
+        </a>
+        <nav class="ew-nav" aria-label="Navegación pública">
+            <a class="ew-nav-link ${seccionActiva == 'catalogo' ? 'activo' : ''}" href="${ctx}/catalogo">Catálogo</a>
+            <a class="ew-nav-link ${seccionActiva == 'carrito' ? 'activo' : ''}" href="${ctx}/carrito">Carrito</a>
+            <c:choose>
+                <c:when test="${not empty usr}">
+                    <a class="ew-nav-link" href="${ctx}/login">Mi panel</a>
+                </c:when>
+                <c:otherwise>
+                    <a class="ew-nav-link" href="${ctx}/login">Ingresar</a>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+    </div>
+</header>
+<main class="ew-contenedor ew-main ew-main-publico">
+    <%@ include file="/WEB-INF/views/comun/alertas.jspf" %>
